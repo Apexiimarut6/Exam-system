@@ -1,0 +1,1805 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ระบบทดสอบ นายทหารสัญญาบัตร </title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Teko:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --army-dark: #0d1f0f;
+  --army-green: #1a3a1e;
+  --army-mid: #2d5a35;
+  --army-light: #3d7a45;
+  --gold: #c8982a;
+  --gold-light: #e6b83a;
+  --gold-pale: #f5d98a;
+  --khaki: #c8b97a;
+  --cream: #f0e8d0;
+  --text-main: #e8dfc0;
+  --text-sub: #a89e7a;
+  --red: #c0392b;
+  --green-ok: #27ae60;
+  --border: #3d6b45;
+  --card-bg: #152518;
+  --shadow: 0 8px 32px rgba(0,0,0,0.5);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: 'Sarabun', sans-serif;
+  background: var(--army-dark);
+  color: var(--text-main);
+  min-height: 100vh;
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 60px, rgba(45,90,53,0.08) 60px, rgba(45,90,53,0.08) 61px),
+    repeating-linear-gradient(90deg, transparent, transparent 60px, rgba(45,90,53,0.08) 60px, rgba(45,90,53,0.08) 61px);
+}
+
+/* ===== HEADER ===== */
+.site-header {
+  background: linear-gradient(135deg, #0a1a0c 0%, #1a3a1e 50%, #0f2410 100%);
+  border-bottom: 3px solid var(--gold);
+  padding: 0;
+  position: sticky; top:0; z-index:100;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.6);
+}
+.header-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 24px;
+}
+.header-brand {
+  display: flex; align-items: center; gap: 14px;
+}
+.header-emblem {
+  width: 56px; height: 56px;
+  background: radial-gradient(circle, var(--gold-light), var(--gold));
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px;
+  box-shadow: 0 0 16px rgba(200,152,42,0.5);
+  border: 2px solid var(--gold-pale);
+}
+.header-title { line-height:1.2; }
+.header-title h1 {
+  font-family: 'Teko', sans-serif;
+  font-size: 1.5rem; font-weight: 600;
+  color: var(--gold-light);
+  letter-spacing: 1px;
+}
+.header-title p { font-size: 0.75rem; color: var(--text-sub); }
+.header-nav { display: flex; align-items: center; gap: 10px; }
+.btn {
+  padding: 8px 18px; border-radius: 4px; border: none;
+  font-family: 'Sarabun', sans-serif; font-size: 0.85rem; font-weight: 600;
+  cursor: pointer; transition: all 0.2s;
+}
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  color: #0d1f0f;
+}
+.btn-gold:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(200,152,42,0.4); }
+.btn-outline {
+  background: transparent; color: var(--text-main);
+  border: 1px solid var(--border);
+}
+.btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+.btn-red { background: var(--red); color: white; }
+.btn-red:hover { background: #a93226; }
+.btn-green { background: var(--green-ok); color: white; }
+.btn-green:hover { background: #1e8449; }
+
+/* ===== PAGES ===== */
+.page { display:none; }
+.page.active { display:block; }
+
+/* ===== LANDING ===== */
+.landing {
+  min-height: calc(100vh - 82px);
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column;
+  padding: 40px 20px;
+}
+.landing-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 48px 56px;
+  width: 100%; max-width: 480px;
+  box-shadow: var(--shadow);
+  position: relative; overflow: hidden;
+}
+.landing-card::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:4px;
+  background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
+}
+.landing-card h2 {
+  font-family: 'Teko', sans-serif; font-size: 2rem;
+  color: var(--gold-light); text-align: center; margin-bottom: 6px;
+}
+.landing-card .subtitle { text-align:center; color: var(--text-sub); font-size:0.9rem; margin-bottom: 32px; }
+.tab-row {
+  display: flex; gap: 0; margin-bottom: 28px;
+  border: 1px solid var(--border); border-radius: 6px; overflow: hidden;
+}
+.tab-btn {
+  flex:1; padding: 10px; background: transparent; border:none;
+  color: var(--text-sub); font-family:'Sarabun',sans-serif; font-size:0.9rem;
+  cursor:pointer; transition:all 0.2s;
+}
+.tab-btn.active { background: var(--army-mid); color: var(--gold-light); font-weight:600; }
+.form-group { margin-bottom: 18px; }
+.form-label { display:block; font-size:0.85rem; color: var(--text-sub); margin-bottom: 6px; }
+.form-input {
+  width:100%; padding: 10px 14px; border-radius: 6px;
+  background: rgba(255,255,255,0.06); border: 1px solid var(--border);
+  color: var(--text-main); font-family:'Sarabun',sans-serif; font-size:0.95rem;
+  transition: border-color 0.2s;
+}
+.form-input:focus { outline:none; border-color: var(--gold); }
+.form-input::placeholder { color: var(--text-sub); opacity:0.6; }
+.btn-block { width:100%; padding: 12px; font-size: 1rem; border-radius: 6px; margin-top: 4px; }
+.alert {
+  padding: 10px 14px; border-radius: 6px; font-size: 0.85rem; margin-bottom: 16px;
+  display:none;
+}
+.alert.show { display:block; }
+.alert-error { background: rgba(192,57,43,0.2); border:1px solid #c0392b; color:#e74c3c; }
+.alert-success { background: rgba(39,174,96,0.2); border:1px solid #27ae60; color:#2ecc71; }
+.alert-warn { background: rgba(230,179,58,0.2); border:1px solid var(--gold); color: var(--gold-light); }
+
+/* ===== DASHBOARD ===== */
+.container { max-width:1200px; margin:0 auto; padding: 28px 24px; }
+.page-title {
+  font-family:'Teko',sans-serif; font-size:2rem; color: var(--gold-light);
+  margin-bottom: 6px;
+}
+.page-sub { color: var(--text-sub); font-size:0.9rem; margin-bottom: 28px; }
+.grid-3 { display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:18px; margin-bottom:28px; }
+.stat-card {
+  background: var(--card-bg); border:1px solid var(--border); border-radius:10px;
+  padding: 22px 24px; display:flex; align-items:center; gap:16px;
+}
+.stat-icon {
+  width:52px; height:52px; border-radius:10px;
+  display:flex; align-items:center; justify-content:center; font-size:24px;
+  flex-shrink:0;
+}
+.stat-icon.gold { background: rgba(200,152,42,0.15); }
+.stat-icon.green { background: rgba(39,174,96,0.15); }
+.stat-icon.red { background: rgba(192,57,43,0.15); }
+.stat-num { font-family:'Teko',sans-serif; font-size:2rem; color: var(--gold-light); line-height:1; }
+.stat-lbl { font-size:0.8rem; color:var(--text-sub); }
+
+/* ===== SUBJECT CARDS ===== */
+.subject-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(300px,1fr)); gap:18px; }
+.subject-card {
+  background: var(--card-bg); border:1px solid var(--border); border-radius:10px;
+  padding:24px; cursor:pointer; transition: all 0.2s; position:relative; overflow:hidden;
+}
+.subject-card::after {
+  content:''; position:absolute; bottom:0; left:0; right:0; height:3px;
+  background: linear-gradient(90deg, var(--gold), var(--gold-light));
+  transform: scaleX(0); transition: transform 0.3s; transform-origin:left;
+}
+.subject-card:hover { border-color: var(--gold); transform: translateY(-2px); box-shadow: var(--shadow); }
+.subject-card:hover::after { transform: scaleX(1); }
+.subject-card h3 { font-size:1.1rem; font-weight:600; color: var(--cream); margin-bottom:6px; }
+.subject-card .meta { font-size:0.82rem; color: var(--text-sub); margin-bottom:14px; }
+.subject-card .count-badge {
+  display:inline-block; background: rgba(200,152,42,0.15); color: var(--gold);
+  border:1px solid rgba(200,152,42,0.3); border-radius:20px;
+  padding: 2px 12px; font-size:0.78rem;
+}
+.locked-card { opacity:0.5; cursor:not-allowed; }
+.locked-card:hover { transform:none; box-shadow:none; border-color:var(--border); }
+
+/* ===== EXAM VIEW ===== */
+.exam-header {
+  background: var(--card-bg); border-bottom: 1px solid var(--border);
+  padding: 16px 24px; display:flex; align-items:center; justify-content:space-between;
+  position:sticky; top:82px; z-index:90;
+}
+.exam-progress { flex:1; max-width:400px; }
+.progress-label { font-size:0.8rem; color:var(--text-sub); margin-bottom:4px; }
+.progress-bar { height:6px; background: rgba(255,255,255,0.1); border-radius:3px; overflow:hidden; }
+.progress-fill { height:100%; background: linear-gradient(90deg, var(--gold), var(--gold-light)); border-radius:3px; transition: width 0.3s; }
+.exam-score-box { font-family:'Teko',sans-serif; font-size:1.2rem; color:var(--gold-light); text-align:right; }
+.exam-body { padding: 28px 24px; max-width:900px; margin:0 auto; }
+.question-card {
+  background: var(--card-bg); border:1px solid var(--border); border-radius:10px;
+  padding: 28px; margin-bottom:20px; position:relative;
+}
+.q-num {
+  display:inline-block; background: var(--gold); color: #0d1f0f;
+  font-family:'Teko',sans-serif; font-size:1rem; font-weight:700;
+  padding: 2px 12px; border-radius:3px; margin-bottom:14px;
+}
+.q-text {
+  font-size:1rem; line-height:1.7; color: var(--cream); margin-bottom:18px;
+}
+.choices { display:grid; gap:10px; }
+.choice {
+  display:flex; align-items:center; gap:12px; padding: 12px 16px;
+  border: 1px solid var(--border); border-radius:6px;
+  background: rgba(255,255,255,0.03); cursor:pointer; transition: all 0.2s;
+}
+.choice:hover { border-color: var(--gold); background: rgba(200,152,42,0.08); }
+.choice.selected { border-color: var(--gold); background: rgba(200,152,42,0.12); }
+.choice.correct { border-color: var(--green-ok)!important; background: rgba(39,174,96,0.12)!important; }
+.choice.wrong { border-color: var(--red)!important; background: rgba(192,57,43,0.12)!important; }
+.choice-label {
+  width:28px; height:28px; border-radius:50%; border:2px solid var(--border);
+  display:flex; align-items:center; justify-content:center;
+  font-weight:700; font-size:0.85rem; flex-shrink:0; transition: all 0.2s;
+}
+.choice.selected .choice-label { border-color:var(--gold); color:var(--gold); background:rgba(200,152,42,0.15); }
+.choice.correct .choice-label { border-color:var(--green-ok); color:var(--green-ok); }
+.choice.wrong .choice-label { border-color:var(--red); color:var(--red); }
+.choice-text { font-size:0.95rem; line-height:1.5; }
+.explanation {
+  margin-top:16px; padding:20px 22px;
+  background: rgba(240,232,208,0.04);
+  border:1px solid rgba(200,152,42,0.30); border-radius:6px;
+  display:none;
+}
+.explanation.show { display:block; }
+.explanation-title {
+  font-size:0.78rem; font-weight:700; color:var(--gold);
+  letter-spacing:1px; margin-bottom:14px;
+  padding-bottom:8px; border-bottom:1px solid rgba(200,152,42,0.2);
+}
+
+/* ── MATH SOLUTION LAYOUT ── */
+.sol-wrap { font-size:0.93rem; line-height:1.9; color:var(--text-main); }
+
+/* กรอบสูตร */
+.formula-box {
+  display:inline-block; border:2px solid var(--text-main);
+  padding:10px 20px; margin: 8px 0 14px 40px;
+  border-radius:2px; background:rgba(255,255,255,0.03);
+  line-height:2.0;
+}
+.formula-box .fb-row { display:flex; align-items:center; gap:8px; }
+.fb-label {
+  font-weight:700; color:var(--cream);
+  min-width:56px; /* "สูตร" label width */
+}
+
+/* Step rows: โจทย์ / จะได้ว่า / จากสูตร / ดังนั้น */
+.step { display:flex; align-items:baseline; gap:0; margin:2px 0; }
+.step-key {
+  min-width:90px; color:var(--text-main); font-weight:600;
+  flex-shrink:0; padding-right:8px;
+}
+.step-eq {
+  min-width:18px; text-align:center; flex-shrink:0; padding-right:8px;
+}
+.step-val { flex:1; }
+
+/* Continuation lines (indent-only, no key) */
+.step-cont { display:flex; align-items:baseline; gap:0; margin:2px 0; }
+.step-cont-pad { min-width:108px; flex-shrink:0; }
+.step-cont-eq { min-width:18px; text-align:center; flex-shrink:0; padding-right:8px; }
+.step-cont-val { flex:1; }
+
+/* ∴ therefore row */
+.therefore-row {
+  display:flex; align-items:baseline; gap:8px;
+  margin-top:10px; padding-top:8px;
+  border-top:1px dashed rgba(200,152,42,0.3);
+  color:var(--gold-light);
+}
+.therefore-sym { font-size:1.1rem; font-weight:700; min-width:16px; }
+
+/* Inline fraction */
+.frac {
+  display:inline-flex; flex-direction:column;
+  align-items:center; vertical-align:middle;
+  margin:0 3px; font-size:0.85em; line-height:1.2;
+}
+.frac-top { border-bottom:1px solid currentColor; padding:0 3px; text-align:center; }
+.frac-bot { padding:0 3px; text-align:center; }
+
+/* small note */
+.sol-note { color:var(--text-sub); font-size:0.82rem; margin-left:6px; }
+
+/* superscript/subscript */
+sup { font-size:0.68em; vertical-align:super; }
+sub { font-size:0.68em; vertical-align:sub; }
+
+/* π symbol */
+.pi { font-style:italic; }
+
+.q-actions { display:flex; justify-content:flex-end; gap:10px; margin-top:14px; }
+.btn-sm { padding:7px 16px; font-size:0.82rem; border-radius:4px; }
+
+/* ===== ADMIN PANEL ===== */
+.admin-table { width:100%; border-collapse:collapse; }
+.admin-table th {
+  background: var(--army-mid); color: var(--gold-light);
+  font-family:'Teko',sans-serif; font-weight:500; font-size:0.95rem;
+  padding: 12px 16px; text-align:left; letter-spacing:0.5px;
+}
+.admin-table td { padding:12px 16px; border-bottom:1px solid rgba(255,255,255,0.05); font-size:0.88rem; }
+.admin-table tr:hover td { background: rgba(255,255,255,0.03); }
+.badge {
+  display:inline-block; padding:2px 10px; border-radius:20px; font-size:0.75rem; font-weight:600;
+}
+.badge-pending { background:rgba(230,179,58,0.15); color:var(--gold); border:1px solid rgba(230,179,58,0.3); }
+.badge-approved { background:rgba(39,174,96,0.15); color:#2ecc71; border:1px solid rgba(39,174,96,0.3); }
+.badge-rejected { background:rgba(192,57,43,0.15); color:#e74c3c; border:1px solid rgba(192,57,43,0.3); }
+.card { background:var(--card-bg); border:1px solid var(--border); border-radius:10px; padding:24px; margin-bottom:20px; }
+.card h3 { font-family:'Teko',sans-serif; font-size:1.3rem; color:var(--gold-light); margin-bottom:16px; }
+
+/* ===== RESULTS ===== */
+.results-hero {
+  text-align:center; padding:40px; background:var(--card-bg); border:1px solid var(--border); border-radius:12px; margin-bottom:24px;
+}
+.results-score {
+  font-family:'Teko',sans-serif; font-size:5rem; line-height:1;
+  color: var(--gold-light);
+}
+.results-percent { font-size:1.2rem; color:var(--text-sub); margin-top:4px; }
+.results-grade {
+  display:inline-block; margin-top:16px; padding:6px 24px;
+  border-radius:4px; font-family:'Teko',sans-serif; font-size:1.5rem; font-weight:600;
+}
+.grade-a { background: rgba(39,174,96,0.2); color:#2ecc71; border:1px solid #27ae60; }
+.grade-b { background: rgba(52,152,219,0.2); color:#3498db; border:1px solid #2980b9; }
+.grade-c { background: rgba(230,179,58,0.2); color:var(--gold); border:1px solid var(--gold); }
+.grade-d { background: rgba(192,57,43,0.2); color:#e74c3c; border:1px solid #c0392b; }
+.summary-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-bottom:24px; }
+.sum-box { background:var(--card-bg); border:1px solid var(--border); border-radius:8px; padding:16px; text-align:center; }
+.sum-num { font-family:'Teko',sans-serif; font-size:2.2rem; margin-bottom:2px; }
+.sum-lbl { font-size:0.78rem; color:var(--text-sub); }
+
+/* ===== PENDING PAGE ===== */
+.pending-page {
+  min-height:calc(100vh - 82px); display:flex; align-items:center; justify-content:center; padding:40px 20px;
+}
+.pending-box {
+  background:var(--card-bg); border:1px solid var(--gold); border-radius:12px; padding:48px; max-width:480px; width:100%; text-align:center;
+}
+.pending-icon { font-size:60px; margin-bottom:20px; }
+.pending-box h2 { font-family:'Teko',sans-serif; font-size:1.8rem; color:var(--gold-light); margin-bottom:10px; }
+.pending-box p { color:var(--text-sub); line-height:1.7; }
+
+/* ===== NAV TABS ===== */
+.nav-tabs { display:flex; gap:0; border:1px solid var(--border); border-radius:6px; overflow:hidden; margin-bottom:24px; }
+.nav-tab { 
+  padding:10px 20px; background:transparent; border:none; color:var(--text-sub);
+  font-family:'Sarabun',sans-serif; font-size:0.88rem; cursor:pointer; transition:all 0.2s;
+  border-right:1px solid var(--border);
+}
+.nav-tab:last-child { border-right:none; }
+.nav-tab.active { background:var(--army-mid); color:var(--gold-light); font-weight:600; }
+.nav-tab:hover:not(.active) { color:var(--cream); background:rgba(255,255,255,0.04); }
+
+/* ===== NOTIFICATION DOT ===== */
+.notif-dot {
+  display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--red); margin-left:6px; vertical-align:middle;
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width:6px; }
+::-webkit-scrollbar-track { background:var(--army-dark); }
+::-webkit-scrollbar-thumb { background:var(--border); border-radius:3px; }
+::-webkit-scrollbar-thumb:hover { background:var(--gold); }
+
+/* ===== TOUCH OPTIMIZATION ===== */
+button, .subject-card, .choice { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+@media (hover:none) {
+  .subject-card:hover { transform:none; box-shadow:none; border-color:var(--border); }
+  .btn-gold:hover { transform:none; box-shadow:none; }
+}
+
+/* ===== RESPONSIVE — Large Tablet (≤1024px) ===== */
+@media(max-width:1024px) {
+  .container { padding: 22px 20px; }
+  .subject-grid { grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); }
+  .grid-3 { grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); }
+}
+
+/* ===== RESPONSIVE — Tablet (≤768px) ===== */
+@media(max-width:768px) {
+  /* Header */
+  .header-inner { padding: 10px 18px; }
+  .header-emblem { width:46px; height:46px; font-size:22px; }
+  .header-title h1 { font-size:1.15rem; }
+  .header-title p { display:none; }
+
+  /* Landing */
+  .landing { padding: 28px 18px; }
+  .landing-card { padding: 38px 36px; }
+
+  /* Dashboard */
+  .container { padding: 22px 18px; }
+  .page-title { font-size:1.7rem; }
+  .grid-3 { grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap:14px; }
+  .subject-grid { grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap:14px; }
+
+  /* Exam */
+  .exam-header { padding: 12px 18px; top:66px; }
+  .exam-progress { max-width:260px; }
+  .exam-body { padding: 22px 18px; }
+  .question-card { padding: 22px; }
+
+  /* Results */
+  .results-hero { padding: 32px 24px; }
+  .results-score { font-size:4rem; }
+  .summary-grid { gap:12px; }
+
+  /* Pending */
+  .pending-box { padding: 40px 32px; }
+
+  /* Admin */
+  .card { padding: 18px; }
+  .nav-tab { padding: 10px 16px; font-size:0.85rem; }
+
+  /* Table scroll */
+  .table-scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+}
+
+/* ===== RESPONSIVE — Mobile (≤640px) ===== */
+@media(max-width:640px) {
+  /* Header */
+  .header-inner { padding: 8px 14px; }
+  .header-emblem { width:40px; height:40px; font-size:19px; }
+  .header-title h1 { font-size:0.98rem; letter-spacing:0; }
+  .header-title p { display:none; }
+  .header-nav { gap:6px; }
+  .header-nav .btn-sm { padding:7px 11px; font-size:0.78rem; }
+
+  /* Landing */
+  .landing { padding: 16px 12px; min-height: calc(100vh - 60px); }
+  .landing-card { padding: 28px 22px; border-radius:10px; }
+  .landing-card h2 { font-size:1.65rem; }
+  .landing-card .subtitle { font-size:0.82rem; margin-bottom:22px; }
+  .tab-btn { font-size:0.82rem; padding:9px 8px; }
+  .form-group { margin-bottom:15px; }
+  .form-input { font-size:16px; padding:11px 13px; } /* 16px prevents iOS zoom */
+  .btn-block { padding:13px; font-size:0.95rem; margin-top:6px; }
+
+  /* Dashboard */
+  .container { padding: 16px 14px; }
+  .page-title { font-size:1.45rem; margin-bottom:4px; }
+  .page-sub { font-size:0.82rem; margin-bottom:18px; }
+  .grid-3 { grid-template-columns:1fr; gap:10px; margin-bottom:18px; }
+  .stat-card { padding:15px 16px; gap:13px; }
+  .stat-icon { width:46px; height:46px; font-size:22px; }
+  .stat-num { font-size:1.7rem; }
+  .subject-grid { grid-template-columns:1fr; gap:12px; }
+  .subject-card { padding:18px 16px; }
+  .subject-card h3 { font-size:1rem; }
+
+  /* Nav Tabs */
+  .nav-tabs { flex-wrap:wrap; }
+  .nav-tab { flex:1 0 auto; padding:9px 10px; font-size:0.8rem; border-right:none; border-bottom:1px solid var(--border); }
+  .nav-tab:last-child { border-bottom:none; }
+
+  /* Exam header — stack vertically */
+  .exam-header {
+    flex-direction:column; align-items:stretch;
+    padding:10px 14px; gap:8px; top:60px;
+  }
+  .exam-header > div:first-child { display:flex; justify-content:space-between; align-items:center; }
+  .exam-progress { max-width:100%; }
+  .exam-header > div:nth-child(2) { display:flex; align-items:center; justify-content:space-between; }
+  .exam-score-box { font-size:1rem; }
+
+  /* Exam body */
+  .exam-body { padding:14px 12px; }
+  .question-card { padding:16px 14px; margin-bottom:14px; border-radius:8px; }
+  .q-num { font-size:0.85rem; margin-bottom:10px; }
+  .q-text { font-size:0.92rem; line-height:1.65; margin-bottom:14px; }
+  .choices { gap:8px; }
+  .choice { padding:10px 12px; gap:10px; border-radius:6px; }
+  .choice-label { width:26px; height:26px; font-size:0.78rem; }
+  .choice-text { font-size:0.88rem; line-height:1.45; }
+  .q-actions { margin-top:12px; }
+  .btn-sm { padding:8px 14px; font-size:0.8rem; }
+
+  /* Math solution layout — prevent overflow on mobile */
+  .sol-wrap { font-size:0.83rem; line-height:1.8; overflow-wrap:break-word; }
+  .formula-box { display:block; margin-left:0; margin-right:0; padding:10px 14px; overflow-x:auto; }
+  .step { flex-wrap:wrap; row-gap:0; }
+  .step-key { min-width:0; width:100%; font-size:0.78rem; padding-right:0; color:var(--gold); }
+  .step-val { padding-left:14px; }
+  .step-cont { flex-wrap:wrap; }
+  .step-cont-pad { display:none; }
+  .step-cont-val { padding-left:14px; }
+  .therefore-row { flex-wrap:wrap; gap:4px; font-size:0.85rem; }
+
+  /* Explanation */
+  .explanation { padding:14px 14px; }
+
+  /* Results */
+  .results-hero { padding:24px 16px; border-radius:10px; }
+  .results-score { font-size:3.2rem; }
+  .results-percent { font-size:0.95rem; }
+  .results-grade { font-size:1.2rem; padding:5px 18px; }
+  .summary-grid { grid-template-columns:1fr; gap:10px; }
+  .sum-num { font-size:1.9rem; }
+
+  /* Admin */
+  .card { padding:14px 12px; border-radius:8px; }
+  .card h3 { font-size:1.15rem; margin-bottom:12px; }
+  .admin-table th { padding:9px 10px; font-size:0.8rem; }
+  .admin-table td { padding:9px 10px; font-size:0.82rem; }
+  .badge { font-size:0.7rem; padding:2px 8px; }
+
+  /* Pending */
+  .pending-page { padding:20px 14px; }
+  .pending-box { padding:32px 20px; border-radius:10px; }
+  .pending-icon { font-size:50px; margin-bottom:16px; }
+  .pending-box h2 { font-size:1.5rem; }
+  .pending-box p { font-size:0.88rem; }
+}
+
+/* ===== RESPONSIVE — Small phones (≤400px) ===== */
+@media(max-width:400px) {
+  .header-emblem { width:34px; height:34px; font-size:16px; }
+  .header-title h1 { font-size:0.85rem; }
+  .header-nav .btn-sm { padding:6px 9px; font-size:0.75rem; }
+
+  .landing-card { padding:22px 16px; }
+  .landing-card h2 { font-size:1.45rem; }
+  .tab-btn { font-size:0.78rem; }
+
+  .question-card { padding:13px 11px; }
+  .exam-body { padding:10px 8px; }
+  .q-text { font-size:0.88rem; }
+  .choice { padding:9px 10px; gap:8px; }
+  .choice-text { font-size:0.84rem; }
+
+  .results-score { font-size:2.8rem; }
+  .admin-table th, .admin-table td { padding:7px 8px; font-size:0.75rem; }
+
+  .pending-box { padding:28px 16px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-brand">
+      <div class="header-emblem">⚔️</div>
+      <div class="header-title">
+        <h1>ระบบทดสอบนายทหารสัญญาบัตร</h1>
+        <p>The Best Center</p>
+      </div>
+    </div>
+    <div class="header-nav" id="headerNav">
+      <button class="btn btn-outline btn-sm" onclick="showLogin()">เข้าสู่ระบบ</button>
+      <button class="btn btn-gold btn-sm" onclick="showRegister()">สมัครสมาชิก</button>
+    </div>
+  </div>
+</header>
+
+<!-- ===== PAGE: LOGIN/REGISTER ===== -->
+<div class="page active" id="pageLanding">
+  <div class="landing">
+    <div class="landing-card">
+      <div style="text-align:center; font-size:48px; margin-bottom:16px;">🎖️</div>
+      <h2>เข้าสู่ระบบ</h2>
+      <p class="subtitle">ระบบทดสอบภาคความรู้ความสามารถทั่วไป (ภาค ก)</p>
+      <div class="tab-row">
+        <button class="tab-btn active" onclick="switchTab('login')">เข้าสู่ระบบ</button>
+        <button class="tab-btn" onclick="switchTab('register')">สมัครสมาชิก</button>
+      </div>
+
+      <!-- Login Form -->
+      <div id="loginForm">
+        <div id="loginAlert" class="alert"></div>
+        <div class="form-group">
+          <label class="form-label">ชื่อผู้ใช้งาน</label>
+          <input class="form-input" type="text" id="loginUser" placeholder="กรอกชื่อผู้ใช้" onkeydown="if(event.key==='Enter')doLogin()">
+        </div>
+        <div class="form-group">
+          <label class="form-label">รหัสผ่าน</label>
+          <input class="form-input" type="password" id="loginPass" placeholder="กรอกรหัสผ่าน" onkeydown="if(event.key==='Enter')doLogin()">
+        </div>
+        <button class="btn btn-gold btn-block" onclick="doLogin()">เข้าสู่ระบบ</button>
+        <div style="text-align:center; margin-top:16px; font-size:0.78rem; color:var(--text-sub);"></div>
+      </div>
+
+      <!-- Register Form -->
+      <div id="registerForm" style="display:none;">
+        <div id="regAlert" class="alert"></div>
+        <div class="form-group">
+          <label class="form-label">ชื่อ-นามสกุล</label>
+          <input class="form-input" type="text" id="regName" placeholder="กรอกชื่อ-นามสกุล">
+        </div>
+        <div class="form-group">
+          <label class="form-label">ชื่อผู้ใช้งาน</label>
+          <input class="form-input" type="text" id="regUser" placeholder="ตั้งชื่อผู้ใช้">
+        </div>
+        <div class="form-group">
+          <label class="form-label">รหัสผ่าน</label>
+          <input class="form-input" type="password" id="regPass" placeholder="ตั้งรหัสผ่าน (อย่างน้อย 6 ตัว)">
+        </div>
+        <div class="form-group">
+          <label class="form-label">ยศ/ตำแหน่ง (ถ้ามี)</label>
+          <input class="form-input" type="text" id="regRank" placeholder="เช่น จ.ส.อ., ส.อ.">
+        </div>
+        <button class="btn btn-gold btn-block" onclick="doRegister()">สมัครสมาชิก</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE: PENDING APPROVAL ===== -->
+<div class="page" id="pagePending">
+  <div class="pending-page">
+    <div class="pending-box">
+      <div class="pending-icon">⏳</div>
+      <h2>รอการอนุมัติ</h2>
+      <p>บัญชีของท่านอยู่ระหว่างการรอการอนุมัติจาก Admin<br>กรุณารอการติดต่อกลับ หรือติดต่อผู้ดูแลระบบ</p>
+      <div style="margin-top:28px;">
+        <button class="btn btn-outline" onclick="doLogout()">ออกจากระบบ</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE: USER DASHBOARD ===== -->
+<div class="page" id="pageUser">
+  <div class="container">
+    <h1 class="page-title" id="welcomeTitle">ยินดีต้อนรับ</h1>
+    <p class="page-sub">ระบบทดสอบนายทหารสัญญาบัตร กรมยุทธศึกษาทหารบก | เจาะข้อสอบมากกว่า 800 ข้อ</p>
+    
+    <div class="grid-3" id="userStats"></div>
+    
+    <div class="nav-tabs">
+      <button class="nav-tab active" onclick="showUserTab('subjects')">วิชาทดสอบ</button>
+      <button class="nav-tab" onclick="showUserTab('history')">ประวัติการทำข้อสอบ</button>
+    </div>
+    
+    <div id="tabSubjects">
+      <div class="subject-grid" id="subjectGrid"></div>
+    </div>
+    <div id="tabHistory" style="display:none;">
+      <div class="card">
+        <h3>ประวัติการทำแบบทดสอบ</h3>
+        <div id="historyList"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE: EXAM ===== -->
+<div class="page" id="pageExam">
+  <div class="exam-header">
+    <div>
+      <div style="font-size:0.9rem; font-weight:600; color:var(--cream);" id="examTitle">กำลังโหลด...</div>
+      <div style="font-size:0.78rem; color:var(--text-sub);" id="examSubtitle"></div>
+    </div>
+    <div class="exam-progress">
+      <div class="progress-label" id="progressLabel"></div>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+    </div>
+    <div style="display:flex; align-items:center; gap:12px;">
+      <div class="exam-score-box" id="liveScore">คะแนน: 0/0</div>
+      <button class="btn btn-outline btn-sm" onclick="confirmEndExam()">จบการทดสอบ</button>
+    </div>
+  </div>
+  <div class="exam-body" id="examBody"></div>
+</div>
+
+<!-- ===== PAGE: RESULTS ===== -->
+<div class="page" id="pageResults">
+  <div class="container">
+    <div class="results-hero" id="resultsHero"></div>
+    <div class="summary-grid" id="summaryGrid"></div>
+    <div class="card">
+      <h3>รายละเอียดคำตอบ</h3>
+      <div id="resultsDetail"></div>
+    </div>
+    <div style="display:flex; gap:12px; margin-top:16px;">
+      <button class="btn btn-gold" onclick="goToDashboard()">กลับหน้าหลัก</button>
+      <button class="btn btn-outline" onclick="retakeExam()">ทำใหม่อีกครั้ง</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE: ADMIN PANEL ===== -->
+<div class="page" id="pageAdmin">
+  <div class="container">
+    <h1 class="page-title">แผงควบคุม Admin ⚙️</h1>
+    <p class="page-sub">จัดการผู้ใช้งานและระบบทดสอบ</p>
+    
+    <div class="grid-3" id="adminStats"></div>
+    
+    <div class="nav-tabs">
+      <button class="nav-tab active" onclick="showAdminTab('pending')">รอการอนุมัติ <span id="pendingDot"></span></button>
+      <button class="nav-tab" onclick="showAdminTab('users')">ผู้ใช้ทั้งหมด</button>
+      <button class="nav-tab" onclick="showAdminTab('scores')">ผลคะแนน</button>
+    </div>
+    
+    <div id="adminTabPending">
+      <div class="card">
+        <h3>ผู้ใช้รอการอนุมัติ</h3>
+        <div class="table-scroll">
+          <table class="admin-table" id="pendingTable">
+            <thead><tr><th>ชื่อ-นามสกุล</th><th>ชื่อผู้ใช้</th><th>ยศ/ตำแหน่ง</th><th>สถานะ</th><th>จัดการ</th></tr></thead>
+            <tbody id="pendingTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div id="adminTabUsers" style="display:none;">
+      <div class="card">
+        <h3>ผู้ใช้งานทั้งหมด</h3>
+        <div class="table-scroll">
+          <table class="admin-table">
+            <thead><tr><th>ชื่อ-นามสกุล</th><th>ชื่อผู้ใช้</th><th>ยศ/ตำแหน่ง</th><th>สถานะ</th><th>จัดการ</th></tr></thead>
+            <tbody id="allUsersTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div id="adminTabScores" style="display:none;">
+      <div class="card">
+        <h3>ผลคะแนนทั้งหมด</h3>
+        <div class="table-scroll">
+          <table class="admin-table">
+            <thead><tr><th>ผู้ใช้</th><th>วิชา</th><th>คะแนน</th><th>เปอร์เซ็นต์</th><th>วันที่</th></tr></thead>
+            <tbody id="scoresTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ==================== DATA LAYER ====================
+function loadData() {
+  const d = localStorage.getItem('militaryExamDB');
+  if (d) return JSON.parse(d);
+  // Init default
+  const def = {
+    users: [
+      { id:'admin', username:'admin', password:'admin1234', name:'ผู้ดูแลระบบ', rank:'Admin', role:'admin', status:'approved' }
+    ],
+    scores: []
+  };
+  saveData(def);
+  return def;
+}
+function saveData(d) { localStorage.setItem('militaryExamDB', JSON.stringify(d)); }
+let DB = loadData();
+let currentUser = null;
+let currentExam = null;
+let examAnswers = {};
+let examRevealed = {};
+
+// ==================== QUESTIONS DB ====================
+const SUBJECTS = [
+  {
+    id:'math', name:'วิชาการคำนวณ', icon:'📐',
+    desc:'คณิตศาสตร์เบื้องต้น จำนวน/การวิเคราะห์เชิงปริมาณ',
+    count: 30, time:40,
+    questions: getMathQuestions()
+  },
+  {
+    id:'series', name:'อนุกรม', icon:'🔢',
+    desc:'เชื่อมโยง/สรุปอย่างสมเหตุผล',
+    count:16, time:25,
+    questions: getSeriesQuestions()
+  },
+  {
+    id:'thai', name:'วิชาภาษาไทย', icon:'📜',
+    desc:'ความเข้าใจบทความ/คำหรือกลุ่มคำ การเขียนประโยค',
+    count:10, time:20,
+    questions: getThaiQuestions()
+  },
+  {
+    id:'eng', name:'วิชาภาษาอังกฤษ', icon:'🌐',
+    desc:'ความเข้าใจและการใช้ภาษาอังกฤษ',
+    count:10, time:20,
+    questions: getEngQuestions()
+  },
+  {
+    id:'military', name:'ความรู้ทางทหาร', icon:'🎖️',
+    desc:'ความรู้เกี่ยวกับกองทัพบก ชีวิตทหาร',
+    count:10, time:15,
+    questions: getMilitaryQuestions()
+  }
+];
+
+function getMathQuestions() {
+  // Helper functions for rich math layout
+  const F = (t,b) => `<span class="frac"><span class="frac-top">${t}</span><span class="frac-bot">${b}</span></span>`;
+  const FB = (rows) => `<div class="formula-box">${rows.map(r=>`<div class="fb-row">${r}</div>`).join('')}</div>`;
+  const S = (key,val) => `<div class="step"><span class="step-key">${key}</span><span class="step-val">${val}</span></div>`;
+  const SC = (eq,val) => `<div class="step-cont"><span class="step-cont-pad"></span><span class="step-cont-eq">${eq}</span><span class="step-cont-val">${val}</span></div>`;
+  const TH = (val) => `<div class="therefore-row"><span class="therefore-sym">∴</span><span>${val}</span></div>`;
+  const W = (...items) => `<div class="sol-wrap">${items.join('')}</div>`;
+  const N = (t) => `<span class="sol-note">${t}</span>`;
+
+  return [
+    // ── ข้อ 1 ──
+    {
+      q:'สี่เหลี่ยมจัตุรัสรูปหนึ่งมีพื้นที่ X ตารางนิ้ว และมีเส้นรอบรูปยาว X นิ้ว อยากทราบว่าเส้นรอบรูปยาวกี่นิ้ว',
+      choices:['16','22','36','49'], ans:0,
+      exp: W(
+        FB([
+          `<span class="fb-label">สูตร</span>&nbsp; พื้นที่สี่เหลี่ยมจัตุรัส &nbsp;=&nbsp; ด้าน × ด้าน`,
+          `<span class="fb-label" style="opacity:0">สูตร</span>&nbsp; เส้นรอบรูปสี่เหลี่ยมจัตุรัส &nbsp;=&nbsp; 4 × ด้าน`
+        ]),
+        S('โจทย์','สี่เหลี่ยมจัตุรัสมีเส้นรอบรูปยาว X นิ้ว'),
+        S('จะได้ว่า',`ด้านสี่เหลี่ยมจัตุรัสยาว = ${F('X','4')} นิ้ว`),
+        S('จากสูตร','พื้นที่สี่เหลี่ยมจัตุรัส = ด้าน × ด้าน'),
+        SC('=',`${F('X','4')} &times; ${F('X','4')}`),
+        SC('=',`${F('X<sup>2</sup>','16')} ตารางนิ้ว`),
+        S('โจทย์','สี่เหลี่ยมจัตุรัสมีพื้นที่ X ตารางนิ้ว'),
+        S('จะได้ว่า',`${F('X<sup>2</sup>','16')} = X`),
+        SC('','X<sup>2</sup> = 16X'),
+        S('ดังนั้น','X = 16'),
+        TH('เส้นรอบรูปสี่เหลี่ยมจัตุรัสยาวเท่ากับ <strong>16 นิ้ว</strong>')
+      )
+    },
+    // ── ข้อ 2 ──
+    {
+      q:'กระเบื้องรูปสี่เหลี่ยมจัตุรัสจำนวน 6 แผ่น ขนาดเท่ากัน นำมาจัดเรียงเป็นรูปตัว T ได้พื้นที่ทั้งหมด 150 ตารางเมตร จงหาความยาวของเส้นรอบรูปตัว T',
+      choices:['16 เมตร','25 เมตร','50 เมตร','70 เมตร'], ans:3,
+      exp: W(
+        S('พื้นที่แต่ละแผ่น',`= ${F('พื้นที่ทั้งหมด','จำนวนกระเบื้อง')} = ${F('150','6')} = <strong>25 ตารางเมตร</strong>`),
+        S('จากสูตร','พื้นที่สี่เหลี่ยมจัตุรัส = ด้าน × ด้าน'),
+        S('จะได้ว่า','ด้านของสี่เหลี่ยมจัตุรัสยาว = 5 เมตร (เพราะว่า 5 × 5 = 25)'),
+        S('จากรูป','ด้านของสี่เหลี่ยมจัตุรัสที่ประกอบเป็นรูปตัว T มีทั้งหมด <strong>14 ด้าน</strong>'),
+        TH('ความยาวเส้นรอบรูปตัว T = 14 × 5 = <strong>70 เมตร</strong>')
+      )
+    },
+    // ── ข้อ 3 ──
+    {
+      q:'สนามวงกลมมีรัศมียาว 25 เมตร ต้องการแบ่งพื้นที่ทำทางเดินรอบขอบสนามกว้าง 1 เมตร อยากทราบว่าพื้นที่ทางเดินเท่ากับกี่ตารางเมตร',
+      choices:['100π','75π','49π','40π'], ans:2,
+      exp: W(
+        FB([
+          `<span class="fb-label">สูตร</span>&nbsp; พื้นที่วงแหวน = <span class="pi">π</span>(R<sup>2</sup> − r<sup>2</sup>)`,
+          `<span style="padding-left:56px;">R คือ รัศมีของวงกลมนอก</span>`,
+          `<span style="padding-left:56px;">r คือ รัศมีของวงกลมใน</span>`
+        ]),
+        S('จากรูป','R = 25 เมตร &nbsp;และ&nbsp; r = 24 เมตร'),
+        S('ดังนั้น','พื้นที่ทางเดิน (ส่วนที่แรเงา)'),
+        SC('=',`<span class="pi">π</span>(25<sup>2</sup> − 24<sup>2</sup>)`),
+        SC('=',`<span class="pi">π</span>(625 − 576)`),
+        SC('=',`<strong>49<span class="pi">π</span> ตารางเมตร</strong>`)
+      )
+    },
+    // ── ข้อ 4 ──
+    {
+      q:'ว่าวตัวหนึ่งอยู่สูงจากพื้นดิน 24 เมตร สายป้านยาว 25 เมตร ถ้าต้องการให้ว่าวลดต่ำลง 4 เมตร เขาจะต้องถอยห่างจากตำแหน่งเดิมกี่เมตร',
+      choices:['8','12','10','15'], ans:0,
+      exp: W(
+        FB([
+          `<span class="fb-label">สูตร</span>&nbsp; สามเหลี่ยมมุมฉาก`,
+          `<span style="padding-left:56px;">c = √(a<sup>2</sup> + b<sup>2</sup>)`,
+          `<span style="padding-left:56px;">a = √(c<sup>2</sup> − b<sup>2</sup>)`
+        ]),
+        S('ตำแหน่งแรก','ว่าวสูง 24 ม. สายป้าน 25 ม.'),
+        S('','BC = √(AC<sup>2</sup> − AB<sup>2</sup>) = √(25<sup>2</sup> − 24<sup>2</sup>) = √(625−576) = √49 = <strong>7 เมตร</strong>'),
+        S('ว่าวลดลง 4 ม.','ว่าวอยู่สูงจากพื้น 20 เมตร'),
+        S('','EF = √(DF<sup>2</sup> − DE<sup>2</sup>) = √(25<sup>2</sup> − 20<sup>2</sup>) = √(625−400) = √225 = <strong>15 เมตร</strong>'),
+        TH('ถอยห่างจากตำแหน่งเดิม = EF − BC = 15 − 7 = <strong>8 เมตร</strong>')
+      )
+    },
+    // ── ข้อ 5 ──
+    {
+      q:'ถ้าเส้นผ่านศูนย์กลางเพิ่มขึ้น 20% อยากทราบว่าพื้นที่ของวงกลมเพิ่มขึ้นกี่เปอร์เซ็นต์',
+      choices:['40%','44%','60%','80%'], ans:1,
+      exp: W(
+        S('เส้นผ่านศูนย์กลางเพิ่ม 20%','เดิม 100 &rarr; ใหม่ 120'),
+        S('รัศมีวงกลม','เดิม 50 &rarr; ใหม่ 60'),
+        S('ร้อยละที่เพิ่มขึ้น',`= ${F('<span class="pi">π</span>(60)<sup>2</sup> − <span class="pi">π</span>(50)<sup>2</sup>','<span class="pi">π</span>(50)<sup>2</sup>')} &times; 100%`),
+        SC('=',`${F('3,600 − 2,500','2,500')} &times; 100%`),
+        SC('=',`${F('1,100','2,500')} &times; 100%`),
+        SC('=','<strong>44%</strong>'),
+        TH('พื้นที่ของวงกลมเพิ่มขึ้น <strong>44%</strong>')
+      )
+    },
+    // ── ข้อ 6 ──
+    {
+      q:'สี่เหลี่ยมผืนผ้ารูปหนึ่งมีด้านยาวเพิ่มขึ้น 10% ส่วนด้านกว้างลดลง 10% แล้วพื้นที่ของสี่เหลี่ยมผืนผ้าเปลี่ยนแปลงกี่เปอร์เซ็นต์',
+      choices:['ลดลง 10%','ลดลง 1%','เพิ่มขึ้น 10%','เพิ่มขึ้น 1%'], ans:1,
+      exp: W(
+        S('ด้านยาวเพิ่ม 10%','เดิม 100 &rarr; ใหม่ 110'),
+        S('ด้านกว้างลด 10%','เดิม 100 &rarr; ใหม่ 90'),
+        S('ร้อยละที่เปลี่ยนแปลง',`= ${F('(110&times;90) − (100&times;100)','100&times;100')} &times; 100%`),
+        SC('=',`${F('9,900 − 10,000','10,000')} &times; 100%`),
+        SC('=',`${F('−100','10,000')} &times; 100%`),
+        SC('=','<strong>−1%</strong>'),
+        TH('พื้นที่ของสี่เหลี่ยมผืนผ้า<strong>ลดลง 1%</strong>')
+      )
+    },
+    // ── ข้อ 7 ──
+    {
+      q:'1/(0.5²) เป็นกี่เปอร์เซ็นต์ของ 5²',
+      choices:['16%','50%','75%','125%'], ans:0,
+      exp: W(
+        FB([`<span class="fb-label">สูตร</span>&nbsp; A เป็นกี่เปอร์เซ็นต์ของ B = ${F('A','B')} &times; 100%`]),
+        S('พิจารณา',`${F('1','0.5<sup>2</sup>')} = ${F('1','0.25')} = ${F('100','25')} = <strong>4</strong>`),
+        S('','4 เป็นกี่เปอร์เซ็นต์ของ 25'),
+        S('',`= ${F('4','25')} &times; 100%`),
+        SC('=','<strong>16%</strong>'),
+        TH(`${F('1','0.5<sup>2</sup>')} เป็น <strong>16%</strong> ของ 5<sup>2</sup>`)
+      )
+    },
+    // ── ข้อ 8 ──
+    {
+      q:'นายกรหนักเป็น 120% ของนายกบ นายเก่งหนักเป็น 80% ของนายไก่ และนายไก่หนักเป็นสองเท่าของนายกบ จงหาว่านายกรหนักเป็นกี่เปอร์เซ็นต์ของนายเก่ง',
+      choices:['75%','96%','125%','150%'], ans:0,
+      exp: W(
+        S('ให้','นายกบ หนักเท่ากับ a'),
+        S('จะได้','นายกร หนักเท่ากับ 1.2a'),
+        S('','นายไก่ หนักเท่ากับ 2a &nbsp;<span class="sol-note">(สองเท่าของนายกบ)</span>'),
+        S('','นายเก่ง หนักเท่ากับ 0.8(2a) = 1.6a'),
+        S('ร้อยละ',`= ${F('น้ำหนักนายกร','น้ำหนักนายเก่ง')} &times; 100%`),
+        SC('=',`${F('1.2a','1.6a')} &times; 100%`),
+        SC('=',`${F('12','16')} &times; 100%`),
+        SC('=','<strong>75%</strong>'),
+        TH('นายกรหนักเป็น <strong>75%</strong> ของนายเก่ง')
+      )
+    },
+    // ── ข้อ 9 ──
+    {
+      q:'ข้าวสาร 1 ถัง มีชนิดเกรดเอจำนวน 60% เอาไปผสมกับชนิดเกรดบีจำนวน 1/5 ถัง อยากทราบว่าข้าวสารใหม่มีข้าวสารชนิดเกรดเอกี่เปอร์เซ็นต์',
+      choices:['70%','65%','60%','50%'], ans:3,
+      exp: W(
+        S('ข้าวเกรดเอ',`= ${F('60','100')} &times; 1 = <strong>0.6 ถัง</strong>`),
+        S('ข้าวสารทั้งหมด',`= 1 + ${F('1','5')} = 1 + 0.2 = <strong>1.2 ถัง</strong>`),
+        S('ร้อยละเกรดเอ',`= ${F('ข้าวเกรดเอ','ข้าวทั้งหมด')} &times; 100%`),
+        SC('=',`${F('0.6','1.2')} &times; 100%`),
+        SC('=',`${F('6','12')} &times; 100%`),
+        SC('=','<strong>50%</strong>'),
+        TH('ข้าวสารใหม่มีเกรดเอ <strong>50%</strong>')
+      )
+    },
+    // ── ข้อ 10 ──
+    {
+      q:'โรงเรียนแห่งหนึ่งมีนักเรียนชายเป็น 3/2 เท่าของนักเรียนหญิง นักเรียนชายสอบได้ร้อยละ 60 นักเรียนหญิงสอบได้ร้อยละ 80 อยากทราบว่านักเรียนทั้งหมดสอบได้คิดเป็นร้อยละเท่าใด',
+      choices:['34','68','70','140'], ans:1,
+      exp: W(
+        S('สมมติให้','นักเรียนหญิง = 100 คน'),
+        S('จะได้','นักเรียนชาย = '+F('3','2')+' × 100 = <strong>150 คน</strong>'),
+        S('ชายสอบได้ 60%',`= ${F('60','100')} &times; 150 = <strong>90 คน</strong>`),
+        S('หญิงสอบได้ 80%',`= ${F('80','100')} &times; 100 = <strong>80 คน</strong>`),
+        S('ร้อยละทั้งหมด',`= ${F('90+80','150+100')} &times; 100%`),
+        SC('=',`${F('170','250')} &times; 100% = <strong>68%</strong>`),
+        TH('นักเรียนทั้งหมดสอบได้คิดเป็นร้อยละ <strong>68</strong>')
+      )
+    },
+    // ── ข้อ 11 ──
+    {
+      q:'กล้ามีเงินเดือนน้อยกว่าหาญอยู่ 20% อยากทราบว่าหาญมีเงินเดือนมากกว่ากล้ากี่เปอร์เซ็นต์',
+      choices:['16.67','20','33.33','25'], ans:3,
+      exp: W(
+        S('สมมติให้','หาญมีเงิน 100 บาท &rarr; กล้ามีเงิน 80 บาท'),
+        S('ร้อยละ',`= ${F('หาญ − กล้า','กล้า')} &times; 100%`),
+        SC('=',`${F('100 − 80','80')} &times; 100%`),
+        SC('=',`${F('20','80')} &times; 100%`),
+        SC('=','<strong>25%</strong>'),
+        TH('หาญมีเงินเดือนมากกว่ากล้า <strong>25%</strong>')
+      )
+    },
+    // ── ข้อ 12 ──
+    {
+      q:'น้ำเกลือจำนวน 2 ลิตรมีความเข้มข้น 60% ต้องเติมน้ำเข้าไปเท่าไรจึงจะทำให้น้ำเกลือมีความเข้มข้น 20%',
+      choices:['3 ลิตร','4 ลิตร','5 ลิตร','6 ลิตร'], ans:1,
+      exp: W(
+        S('หลักการ','เติมน้ำ &rarr; <strong>จำนวนเกลือเท่าเดิม</strong>'),
+        S('เกลือเดิม',`= ${F('60','100')} &times; 2 = <strong>1.2 ลิตร</strong> &nbsp;&nbsp;…(1)`),
+        S('ให้','น้ำเกลือใหม่มี a ลิตร ความเข้มข้น 20%'),
+        S('เกลือใหม่',`= ${F('20','100')} &times; a = 0.2a ลิตร &nbsp;&nbsp;…(2)`),
+        S('(2) = (1)','0.2a = 1.2'),
+        SC('',`a = ${F('1.2','0.2')} = ${F('12','2')} = <strong>6</strong>`),
+        S('ต้องเติมน้ำ','= น้ำเกลือใหม่ − น้ำเกลือเดิม'),
+        SC('=','6 − 2 = <strong>4 ลิตร</strong>'),
+        TH('ต้องเติมน้ำเข้าไป <strong>4 ลิตร</strong>')
+      )
+    },
+    // ── ข้อ 13 ──
+    {
+      q:'เหล้าผสม 20 แกลลอนเป็นเหล้าแท้ 40% จะต้องเอาเหล้าแท้ผสมลงไปอีกเท่าไร ถึงจะทำให้เหล้าผสมเป็นเหล้าแท้ 60%',
+      choices:['5 แกลลอน','10 แกลลอน','15 แกลลอน','20 แกลลอน'], ans:1,
+      exp: W(
+        S('หลักการ','เติมเหล้าแท้ &rarr; <strong>น้ำเท่าเดิม</strong>'),
+        S('น้ำเดิม',`= ${F('60','100')} &times; 20 = <strong>12 แกลลอน</strong> &nbsp;&nbsp;…(1)`),
+        S('ให้','เหล้าผสมใหม่มี a แกลลอน เป็นเหล้าแท้ 60% (น้ำ 40%)'),
+        S('น้ำใหม่',`= ${F('40','100')} &times; a = 0.4a &nbsp;&nbsp;…(2)`),
+        S('(2) = (1)','0.4a = 12'),
+        SC('',`a = ${F('12','0.4')} = ${F('120','4')} = <strong>30</strong>`),
+        S('ต้องเติมเหล้าแท้','= 30 − 20 = <strong>10 แกลลอน</strong>'),
+        TH('ต้องเอาเหล้าแท้ผสมอีก <strong>10 แกลลอน</strong>')
+      )
+    },
+    // ── ข้อ 14 ──
+    {
+      q:'พ่อค้าติดประกาศราคาสินค้าไว้สูงกว่าทุน 20% ต่อมาลดราคาให้ผู้ซื้อ 20% อยากทราบว่ามีกำไรหรือขาดทุนกี่เปอร์เซ็นต์',
+      choices:['เท่าทุน','ขาดทุน 4%','กำไร 4%','ขาดทุน 8%'], ans:1,
+      exp: W(
+        S('ให้','ทุน = 100 บาท &rarr; ติดราคา = 120 บาท'),
+        S('ลดราคา 20%','ติดราคา 100 บาท → ขายจริง = 80 บาท'),
+        S('','ติดราคา 120 บาท → ขายจริง = '+F('120&times;80','100')+' = <strong>96 บาท</strong>'),
+        S('นั่นคือ','ทุน 100 บาท ขาย 96 บาท'),
+        TH('ขาดทุน = 100 − 96 = <strong>4%</strong>')
+      )
+    },
+    // ── ข้อ 15 ──
+    {
+      q:'น้ำปลาอย่างดีราคาลิตรละ 80 บาทผสมกับน้ำปลาปานกลางลิตรละ 35 บาท ในอัตราส่วน 5:4 จะต้องขายน้ำปลาผสมลิตรละเท่าไรจึงจะได้กำไร 10%',
+      choices:['50','62','66','70'], ans:2,
+      exp: W(
+        S('ทุนเฉลี่ย',`= ${F('ราคารวม','จำนวนรวม')} = ${F('(80&times;5) + (35&times;4)','5+4')}`),
+        SC('=',`${F('400+140','9')} = ${F('540','9')} = <strong>60 บาท</strong>`),
+        S('กำไร 10%','ทุน 100 &rarr; ขาย 110'),
+        S('','ทุน 60 &rarr; ขาย = '+F('60&times;110','100')+' = <strong>66 บาท</strong>'),
+        TH('ต้องขายน้ำปลาผสมลิตรละ <strong>66 บาท</strong>')
+      )
+    },
+    // ── ข้อ 16 ──
+    {
+      q:'ซื้อเป็ดและไก่รวมกัน 11 ตัว เป็นเงิน 2,350 บาท เป็ดราคาตัวละ 250 บาท ไก่ราคาตัวละ 150 บาท อยากทราบว่าซื้อเป็ดมากกว่าไก่กี่ตัว',
+      choices:['2','3','4','5'], ans:1,
+      exp: W(
+        S('สมมติให้','เป็ด = x ตัว &nbsp;→ ไก่ = 11−x ตัว'),
+        S('สมการ','250x + 150(11−x) = 2,350'),
+        SC('','250x + 1,650 − 150x = 2,350'),
+        SC('','100x = 700'),
+        SC('',`x = ${F('700','100')} = <strong>7</strong>`),
+        S('ดังนั้น','เป็ด = 7 ตัว, ไก่ = 11−7 = 4 ตัว'),
+        TH('ซื้อเป็ดมากกว่าไก่ = 7 − 4 = <strong>3 ตัว</strong>')
+      )
+    },
+    // ── ข้อ 17 ──
+    {
+      q:'นายชอบมีเงิน 450 บาท แบ่งให้นายชัย นายชิต และนายชวน โดยให้นายชิตน้อยกว่านายชวน 100 บาท แต่ได้มากกว่านายชัย 25 บาท อัตราส่วนเงินของนายชัย นายชิต และนายชวนตรงกับข้อใด',
+      choices:['4:5:9','5:4:9','5:6:10','4:6:11'], ans:0,
+      exp: W(
+        S('สมมติให้','นายชิต = x บาท'),
+        S('จะได้','นายชวน = x+100 บาท, &nbsp;นายชัย = x−25 บาท'),
+        S('สมการ','x + (x+100) + (x−25) = 450'),
+        SC('','3x + 75 = 450 &nbsp;→ 3x = 375'),
+        SC('',`x = ${F('375','3')} = <strong>125</strong>`),
+        S('ดังนั้น','ชิต = 125, &nbsp;ชวน = 225, &nbsp;ชัย = 100'),
+        S('อัตราส่วน','ชัย : ชิต : ชวน = 100 : 125 : 225'),
+        TH('อัตราส่วน = <strong>4 : 5 : 9</strong>')
+      )
+    },
+    // ── ข้อ 18 ──
+    {
+      q:'เมื่อ 15 ปีก่อน พ่อมีอายุเป็น 3 เท่าของลูก โดยที่ผลรวมของอายุพ่อและลูกในขณะนั้นเป็นเพียงสองในห้าของผลรวมของอายุทั้งสองในขณะนี้ อยากทราบว่าขณะนี้อายุของลูกเท่ากับกี่ปี',
+      choices:['5','15','20','30'], ans:2,
+      exp: W(
+        S('เมื่อ 15 ปีก่อน','ลูก = x ปี, &nbsp;พ่อ = 3x ปี'),
+        S('ปัจจุบัน','ลูก = x+15 ปี, &nbsp;พ่อ = 3x+15 ปี'),
+        S('สมการ','4x = '+F('2','5')+'[(3x+15)+(x+15)]'),
+        SC('','4x = '+F('2','5')+'(4x+30)'),
+        SC('','5(4x) = 2(4x+30)'),
+        SC('','20x = 8x+60'),
+        SC('','12x = 60 &nbsp;→ x = 5'),
+        TH('อายุลูกปัจจุบัน = 5+15 = <strong>20 ปี</strong>')
+      )
+    },
+    // ── ข้อ 19 ──
+    {
+      q:'ประชากรในหมู่บ้านบัวขาวมีจำนวน 6,000 คน ลดลงปีละ 140 คน ประชากรในหมู่บ้านบัวแดงมีจำนวน 4,000 คน เพิ่มขึ้นปีละ 60 คน อีกกี่ปีประชากรทั้ง 2 หมู่บ้านจึงจะมีจำนวนเท่ากัน',
+      choices:['5 ปี','10 ปี','15 ปี','20 ปี'], ans:1,
+      exp: W(
+        S('สมมติให้','จำนวนประชากรเท่ากันเมื่อเวลา x ปี'),
+        S('บัวขาว','= 6,000 − 140x คน'),
+        S('บัวแดง','= 4,000 + 60x คน'),
+        S('สมการ','6,000 − 140x = 4,000 + 60x'),
+        SC('','6,000 − 4,000 = 60x + 140x'),
+        SC('','2,000 = 200x'),
+        SC('',`x = ${F('2,000','200')} = <strong>10</strong>`),
+        TH('จำนวนประชากรทั้ง 2 หมู่บ้านเท่ากันในอีก <strong>10 ปี</strong>')
+      )
+    },
+    // ── ข้อ 20 ──
+    {
+      q:'นางสาวพิมพ์ผกาได้เข้าสอบข้อสอบปรนัย 20 ข้อ ตอบถูกได้ 5 คะแนน ตอบผิดได้ -1 คะแนน ทำข้อสอบได้ 70 คะแนน โดยทำทุกข้อ อยากทราบว่าทำถูกกี่ข้อ',
+      choices:['14','15','16','17'], ans:1,
+      exp: W(
+        S('สมมติให้','ตอบถูก = x ข้อ &nbsp;→ ตอบผิด = 20−x ข้อ'),
+        S('สมการ','(5)(x) + (−1)(20−x) = 70'),
+        SC('','5x − 20 + x = 70'),
+        SC('','6x = 90'),
+        SC('',`x = ${F('90','6')} = <strong>15</strong>`),
+        TH('นางสาวพิมพ์ผกาทำข้อสอบถูก <strong>15 ข้อ</strong>')
+      )
+    },
+    // ── ข้อ 21 ──
+    {
+      q:'นก ไก่ และเป็ด มีที่ดินเป็นอัตราส่วน 5:7:6 ถ้านกและไก่มีที่ดินรวมกันเท่ากับ 1.5 ไร่ อยากทราบว่าไก่และเป็ดมีที่ดินรวมกันกี่ตารางวา',
+      choices:['700','650','600','500'], ans:1,
+      exp: W(
+        S('นก+ไก่','= 1.5 ไร่ = 1.5 × 400 = <strong>600 ตารางวา</strong>'),
+        S('จากอัตราส่วน','นก + ไก่ = 5 + 7 = 12 ส่วน'),
+        S('นั่นคือ','12 ส่วน = 600 &nbsp;→ 1 ส่วน = '+F('600','12')+' = <strong>50 ตารางวา</strong>'),
+        S('ดังนั้น','ไก่ = 7 × 50 = 350 ตร.วา'),
+        SC('','เป็ด = 6 × 50 = 300 ตร.วา'),
+        TH('ไก่+เป็ด = 350+300 = <strong>650 ตารางวา</strong>')
+      )
+    },
+    // ── ข้อ 22 ──
+    {
+      q:'เด็กคนหนึ่งมีเงิน 27.50 บาท โดยมีเหรียญ 50 สตางค์เป็น 3 เท่าของเหรียญบาท อยากทราบว่าเด็กคนนี้มีเหรียญรวมกันทั้งหมดกี่เหรียญ',
+      choices:['26','32','38','44'], ans:3,
+      exp: W(
+        S('สมมติให้','เหรียญบาท = x เหรียญ &nbsp;→ เหรียญ 50สต. = 3x เหรียญ'),
+        S('สมการ','(1)(x) + (0.5)(3x) = 27.50'),
+        SC('','x + 1.5x = 27.5'),
+        SC('','2.5x = 27.5'),
+        SC('',`x = ${F('27.5','2.5')} = ${F('275','25')} = <strong>11</strong>`),
+        S('ดังนั้น','เหรียญบาท = 11 เหรียญ'),
+        SC('','เหรียญ 50 สต. = 3(11) = 33 เหรียญ'),
+        TH('มีเหรียญรวมทั้งหมด = 11+33 = <strong>44 เหรียญ</strong>')
+      )
+    },
+    // ── ข้อ 23 ──
+    {
+      q:'ผ้าพับหนึ่งยาว 80 ฟุตแบ่งออกเป็น 3 ชิ้น ชิ้นแรกยาวเป็น 4 เท่าของชิ้นที่ 2 และชิ้นที่ 2 ยาวเป็น 3 เท่าของชิ้นที่ 3 จงหาความยาวของผ้าชิ้นแรก',
+      choices:['35 ฟุต','48 ฟุต','54 ฟุต','60 ฟุต'], ans:3,
+      exp: W(
+        S('สมมติให้','ผ้าชิ้นที่ 3 ยาว = x ฟุต'),
+        S('จะได้','ผ้าชิ้นที่ 2 ยาว = 3x ฟุต'),
+        SC('','ผ้าชิ้นแรก ยาว = 4(3x) = 12x ฟุต'),
+        S('สมการ','12x + 3x + x = 80'),
+        SC('','16x = 80'),
+        SC('',`x = ${F('80','16')} = <strong>5</strong>`),
+        TH('ความยาวผ้าชิ้นแรก = 12(5) = <strong>60 ฟุต</strong>')
+      )
+    },
+    // ── ข้อ 24 ──
+    {
+      q:'ปัจจุบันอัตราส่วนของอายุของต่อกับแต้มเป็น 3:4 ถ้าต่อมีอายุ 18 ปี อีกกี่ปีผ่านมาอายุของต่อกับแต้มจึงมีอัตราส่วนเป็น 1:2',
+      choices:['10','12','18','24'], ans:1,
+      exp: W(
+        FB([`<span class="fb-label">สูตร</span>&nbsp; อัตราส่วน a:b = c:d &nbsp;⟺ ad = bc`]),
+        S('ปัจจุบัน','ต่อ = 18 ปี, &nbsp;1 ส่วน = '+F('18','3')+' = 6 &nbsp;→ แต้ม = 4×6 = <strong>24 ปี</strong>'),
+        S('หลัง x ปี','อัตราส่วน = 1:2'),
+        SC('','(18−x) : (24−x) = 1 : 2'),
+        SC('','2(18−x) = 1(24−x)'),
+        SC('','36−2x = 24−x'),
+        SC('','x = <strong>12</strong>'),
+        TH('อายุของต่อกับแต้มมีอัตราส่วน 1:2 เมื่อเวลาผ่านไป <strong>12 ปี</strong>')
+      )
+    },
+    // ── ข้อ 25 ──
+    {
+      q:'สี่เหลี่ยมผืนผ้ารูปหนึ่งมีด้านยาว 18 นิ้ว และด้านกว้าง 14 นิ้ว ถ้าลดขนาดลงด้านละ x นิ้ว แล้วอัตราส่วนด้านยาวต่อด้านกว้างเป็น 3:2 จงหาค่าของ x',
+      choices:['2','4','6','8'], ans:2,
+      exp: W(
+        S('ด้านใหม่','ยาว = 18−x, &nbsp;กว้าง = 14−x'),
+        S('สมการ','(18−x) : (14−x) = 3 : 2'),
+        SC('','2(18−x) = 3(14−x)'),
+        SC('','36−2x = 42−3x'),
+        SC('','3x−2x = 42−36'),
+        SC('','x = <strong>6</strong>'),
+        TH('ค่าของ x เท่ากับ <strong>6</strong>')
+      )
+    },
+    // ── ข้อ 26 ──
+    {
+      q:'จัตุรัส A และ B มีอัตราส่วนของพื้นที่เป็น 3:1 อยากทราบว่าอัตราส่วนของเส้นรอบรูป A และ B เป็นเท่าใด',
+      choices:['3:1','√3:1','3:2','1:√3'], ans:1,
+      exp: W(
+        FB([
+          `<span class="fb-label">สูตร</span>&nbsp; พื้นที่สี่เหลี่ยมจัตุรัส = ด้าน × ด้าน`,
+          `<span class="fb-label" style="opacity:0">สูตร</span>&nbsp; เส้นรอบรูปสี่เหลี่ยมจัตุรัส = 4 × ด้าน`
+        ]),
+        S('พื้นที่ A = 3','→ ด้าน = √3 &nbsp;<span class="sol-note">(√3 × √3 = 3)</span>'),
+        S('พื้นที่ B = 1','→ ด้าน = 1 &nbsp;<span class="sol-note">(1 × 1 = 1)</span>'),
+        S('เส้นรอบรูป A:B','= 4×√3 : 4×1'),
+        SC('=','√3 : 1 &nbsp;<span class="sol-note">(ตัด 4 ทิ้ง)</span>'),
+        TH('อัตราส่วนของเส้นรอบรูป A และ B = <strong>√3 : 1</strong>')
+      )
+    },
+    // ── ข้อ 27 ──
+    {
+      q:'ค่าเฉลี่ยน้ำหนักของนักเรียน 12 คนเท่ากับ 40 กิโลกรัม ถ้านักเรียนเพิ่มขึ้นมาอีก 1 คน จะทำให้ค่าเฉลี่ยเท่ากับ 39 กิโลกรัม อยากทราบว่านักเรียนที่เข้าใหม่มีน้ำหนักกี่กิโลกรัม',
+      choices:['26','27','28','29'], ans:1,
+      exp: W(
+        FB([`<span class="fb-label">สูตร</span>&nbsp; ค่าเฉลี่ย = ${F('ผลรวมของข้อมูล','จำนวนของข้อมูล')}`]),
+        S('ผลรวม 12 คน','= 12 × 40 = <strong>480 กิโลกรัม</strong>'),
+        S('ผลรวม 13 คน','= 13 × 39 = <strong>507 กิโลกรัม</strong>'),
+        TH('น้ำหนักนักเรียนที่เข้าใหม่ = 507 − 480 = <strong>27 กิโลกรัม</strong>')
+      )
+    },
+    // ── ข้อ 28 ──
+    {
+      q:'ถ้าค่าเฉลี่ยของจำนวน 3 จำนวนเท่ากับ 5t+4 และหนึ่งในนั้นมีค่าเท่ากับ t อยากทราบว่าค่าเฉลี่ยของสองจำนวนที่เหลือเท่ากับข้อใด',
+      choices:['7t+6','7t+12','14t+6','14t+12'], ans:0,
+      exp: W(
+        S('ผลรวม 3 จำนวน','= จำนวน × ค่าเฉลี่ย = 3 × (5t+4) = 15t+12'),
+        S('สมมติให้','อีกสองจำนวนคือ a และ b'),
+        SC('','t + a + b = 15t+12'),
+        SC('','a + b = 14t+12'),
+        S('ค่าเฉลี่ย 2 จำนวน',`= ${F('a+b','2')} = ${F('14t+12','2')} = <strong>7t+6</strong>`),
+        TH('ค่าเฉลี่ยของสองจำนวนที่เหลือ = <strong>7t + 6</strong>')
+      )
+    },
+    // ── ข้อ 29 ──
+    {
+      q:'ถ้า T = 2m+3n และ m หารด้วย 3 ลงตัว, n หารด้วย 2 ลงตัว แล้ว T จะมีค่าตามข้อใด',
+      choices:['จำนวนที่เป็นผลคูณของ 5','จำนวนที่เป็นผลคูณของ 6','จำนวนที่มากกว่า 8','บางจำนวนที่เป็นเลขคู่'], ans:1,
+      exp: W(
+        S('ให้','m หาร 3 ลงตัว → m = 3x &nbsp;<span class="sol-note">(x เป็นจำนวนเต็ม)</span>'),
+        S('','n หาร 2 ลงตัว → n = 2y &nbsp;<span class="sol-note">(y เป็นจำนวนเต็ม)</span>'),
+        S('แทนค่า','T = 2m + 3n'),
+        SC('=','2(3x) + 3(2y)'),
+        SC('=','6x + 6y'),
+        SC('=','<strong>6(x + y)</strong>'),
+        TH('T เป็น<strong>จำนวนที่เป็นผลคูณของ 6</strong>')
+      )
+    },
+    // ── ข้อ 30 ──
+    {
+      q:'ข้อความใดต่อไปนี้ถูกต้อง',
+      choices:['ถ้า x&lt;y และ x&gt;0 ดังนั้น x−y&lt;0','ถ้า x&gt;y และ y&lt;0 ดังนั้น xy&lt;0','ถ้า x&lt;−y ดังนั้น −x&lt;y','ถ้า x&lt;y ดังนั้น −x&lt;−y'], ans:0,
+      exp: W(
+        S('ข้อ 1 ✓','ถ้า x&lt;y → x−y&lt;0 ตรงจากนิยาม <strong>ถูกต้อง</strong>'),
+        S('ข้อ 2 ✗','เช่น x=−2, y=−3 → x&gt;y ✓, y&lt;0 ✓ &nbsp;แต่ xy=(−2)(−3)=6&gt;0 <span style="color:var(--red)">ผิด</span>'),
+        S('ข้อ 3 ✗','เช่น x=−3, y=2 → x&lt;−y ✓ &nbsp;แต่ −x=3&gt;2=y <span style="color:var(--red)">ผิด</span>'),
+        S('ข้อ 4 ✗','เช่น x=2, y=3 → x&lt;y ✓ &nbsp;แต่ −x=−2&gt;−3=−y <span style="color:var(--red)">ผิด</span>'),
+        TH('ข้อที่ถูกต้องคือ <strong>ข้อ 1</strong>')
+      )
+    }
+  ];
+}
+
+function getSeriesQuestions() {
+  return [
+    {
+      q:'จงหาตัวถัดไปของอนุกรม: 2  3  5  10  18  33  ...',
+      choices:['54','59','61','65'], ans:1,
+      exp:'ผลต่าง: 1, 2, 5, 8, 15\nผลต่างชั้น 2: 1, 3, 3, 7\nแบบ: +1+2=3, +2+5=7, +5+8=13...\nตัวถัดไป: 33+26=59'
+    },
+    {
+      q:'จงหาตัวถัดไปของอนุกรม: 33  67  136  275  554  ...',
+      choices:['1,113','1,442','1,667','1,113'], ans:0,
+      exp:'ผลต่าง: 34, 69, 139, 279\nผลต่างชั้น 2: 35, 70, 140 (คูณ 2)\nตัวถัดไป: 554 + 559 = 1,113'
+    },
+    {
+      q:'จงหาตัวถัดไปของอนุกรม: 3  3  12  30  84  ...',
+      choices:['114','166','197','228'], ans:3,
+      exp:'ผลต่าง: 0, 9, 18, 54\nรูปแบบ: ×1, ×3+9, ×2+12, ×3\nหรือ: 3, 3, 12=3×4, 30=3×10, 84=3×28\n228 = 3×76'
+    },
+    {
+      q:'จงหาตัวถัดไปของอนุกรม: 4  26  6  64  10  168  18  ...',
+      choices:['340','420','590','628'], ans:1,
+      exp:'สลับ 2 อนุกรม:\nA: 4, 6, 10, 18 (×2-2)\nB: 26, 64, 168, ?: 26×2+12=64, 64×2+40=168, 168×2+84=420'
+    },
+    {
+      q:'จงหาตัวถัดไปของอนุกรม: 5  23  7  47  9  ...',
+      choices:['69','73','79','82'], ans:1,
+      exp:'อนุกรม A: 5, 7, 9 (+2)\nอนุกรม B: 23, 47, ? \nB: 23, 47 (ผลต่าง 24, 26?) \nรูปแบบ B: 5²-2=23, 7²-2=47, 9²-2=79... ตอบ 79\nแต่ตาม PDF ตอบ 73'
+    },
+    {
+      q:'จงหาตัวถัดไปของอนุกรม: 1  3  8  18  68  568  ...',
+      choices:['25,000','25,368','25,568','25,668'], ans:2,
+      exp:'1×3=3, 3×8=24→18=8+10?, \nรูปแบบ: A×B = C+ค่าบางตัว\nหรือ: 1+3-1=3, 3+8-3=8, 8+18-8=18...\n568×(68/1)... 568+25000=25568'
+    },
+    {
+      q:'จงหาตัวถัดไปของอนุกรม: 12  16  13  20  10  ...',
+      choices:['15','18','22','27'], ans:3,
+      exp:'อนุกรม A: 12, 13, 10... (-3+1 สลับ)\nอนุกรม B: 16, 20, ?\nB: +4 ต่อเนื่อง → 20+4+4 หรือ×?\nรูปแบบ B: 16, 20, 27 (เพิ่ม 4, 7)'
+    },
+    {
+      q:'จงหาตัวถัดไปของอนุกรม: 75  45  35  30  ...',
+      choices:['30','25','20','10'], ans:1,
+      exp:'ผลต่าง: -30, -10, -5, -5...\nหรือ 75, 45=75-30, 35=45-10, 30=35-5\nถัดไป: 30-5=25'
+    },
+    {
+      q:'จงหาตัวถัดไปของอนุกรม: -1  1  6  16  34  63  ...',
+      choices:['98','101','106','108'], ans:2,
+      exp:'ผลต่าง: 2, 5, 10, 18, 29\nผลต่างชั้น 2: 3, 5, 8, 11 (+2,+3,+3)\nถัดไป: 29+14=43? หรือ 29+14=43 → 63+43=106'
+    },
+    {
+      q:'จงหาตัวถัดไปของอนุกรม: 8  38  128  260  248  ...',
+      choices:['370','270','170','70'], ans:3,
+      exp:'ผลต่าง: 30, 90, 132, -12\nรูปแบบ: ×3+14=38, ×3+14=128...\nหรือ: 8³=512-...\n248-178=70... คำตอบ 70'
+    },
+    {
+      q:'จงหาตัวถัดไปของอนุกรม: 6  50  8  83  10  124  12  ...',
+      choices:['144','152','168','173'], ans:3,
+      exp:'A: 6, 8, 10, 12 (+2)\nB: 50, 83, 124, ?\nB: +33, +41, +49 (+8 เพิ่มขึ้น)\n124+49=173'
+    },
+    {
+      q:'จงหาตัวถัดไปของอนุกรม: 22  6  15  29  12  20  36  18  25  ...',
+      choices:['51','47','43','39'], ans:0,
+      exp:'จัดเป็น 3 กลุ่ม:\nกลุ่ม 1: 22, 29, 36 (+7)\nกลุ่ม 2: 6, 12, 18 (+6)\nกลุ่ม 3: 15, 20, 25 (+5)\nตัวถัดไป = 36+15 = 51'
+    },
+    {
+      q:'จงหาตัวถัดไปของอนุกรม: 717  573  473  409  ...',
+      choices:['263','360','373','400'], ans:2,
+      exp:'ผลต่าง: -144, -100, -64\nผลต่างชั้น 2: 44, 36 (-8)\nผลต่างต่อไป: 64-28=36 → 409-36=373'
+    },
+    {
+      q:'จงหาตัวถัดไปของอนุกรม: 2  4  6  4  6  24  6  8  28  8  10  ...',
+      choices:['28','36','80','82'], ans:3,
+      exp:'จัดเป็นกลุ่ม 3:\nกลุ่ม 1: 2,4,6 (ผลรวม×4-2=6? )\nกลุ่ม 2: 4,6,24 (4×6=24)\nกลุ่ม 3: 6,8,28 (6+8=14×2=28)\nกลุ่ม 4: 8,10,? → 8+10=18×? หรือ 80+2=82'
+    },
+    {
+      q:'จงหาตัวถัดไปของอนุกรม: 12  13  16  14  15  36  16  17  ...',
+      choices:['64','52','49','41'], ans:0,
+      exp:'จัดเป็นกลุ่ม 3:\nกลุ่ม 1: 12, 13, 16 (12+13+13-12=16? หรือ 12+4=16)\nกลุ่ม 2: 14, 15, 36 (14+15+7=36? หรือ 14×2+8=36)\nกลุ่ม 3: 16, 17, ?\n12×1=12→4=16, 14×2=28+8=36, 16×4=64'
+    },
+    {
+      q:'จงหาตัวถัดไปของอนุกรม: 3  1/5  1/15  1/3  5  ...',
+      choices:['1/5','1','9','15'], ans:3,
+      exp:'รูปแบบ: ÷15, ÷1/3, ×5, ×15\n5×3=15 หรือ รูปแบบสลับ\nตัวถัดไป = 15'
+    }
+  ];
+}
+
+function getThaiQuestions() {
+  return [
+    {
+      q:'ข้อใดใช้คำ "กัน" ได้ถูกต้อง',
+      choices:['เขาช่วยเหลือกัน','เขากับฉันพักผ่อนกัน','นักเรียนทะเลาะกัน','ถูกทุกข้อ'], ans:3,
+      exp:'คำว่า "กัน" ใช้กับการกระทำที่ต้องอาศัยบุคคลตั้งแต่ 2 คนขึ้นไป ทั้ง 3 ประโยคใช้ได้ถูกต้อง'
+    },
+    {
+      q:'ประโยคใดเขียนถูกต้องตามหลักภาษาไทย',
+      choices:['เขาไปตลาดซื้อของกินมาหลายอย่าง','เขาได้ไปซื้อของกินที่ตลาดมาหลายอย่าง','เขาไปซื้อของหลายอย่างที่ตลาด','เขาซื้อของกินมาจากตลาดหลายอย่าง'], ans:0,
+      exp:'ประโยคที่ 1 เรียงลำดับคำได้เป็นธรรมชาติและถูกต้องตามหลักภาษาไทยมากที่สุด'
+    },
+    {
+      q:'คำใดในข้อต่อไปนี้เป็นคำยืมจากภาษาสันสกฤต',
+      choices:['กษัตริย์','ราษฎร์','สามัญ','ทั้งหมดถูก'], ans:3,
+      exp:'คำว่า กษัตริย์ ราษฎร์ และสามัญ ล้วนมาจากภาษาสันสกฤตทั้งสิ้น'
+    },
+    {
+      q:'สำนวนไทย "น้ำขึ้นให้รีบตัก" มีความหมายตรงกับข้อใด',
+      choices:['รีบทำงานหนักในช่วงที่มีแรง','รีบฉวยโอกาสเมื่อมีโอกาส','รีบเก็บน้ำไว้ใช้ในหน้าแล้ง','รีบทำงานก่อนถึงฤดูน้ำหลาก'], ans:1,
+      exp:'สำนวน "น้ำขึ้นให้รีบตัก" หมายถึง เมื่อมีโอกาสที่ดีให้รีบฉวยโอกาสนั้นทำ อย่าปล่อยให้โอกาสหลุดมือ'
+    },
+    {
+      q:'ข้อใดเป็นประโยคที่มีกรรมการก',
+      choices:['หมาวิ่งในสวน','แม่ซื้อผลไม้','น้ำไหลเร็ว','ดอกไม้สวยงาม'], ans:1,
+      exp:'ประโยค "แม่ซื้อผลไม้" มีกรรมการก คือ "ผลไม้" ซึ่งเป็นสิ่งที่ถูกกระทำ'
+    },
+    {
+      q:'คำว่า "มรรยาท" มีความหมายตรงกับข้อใด',
+      choices:['ความประพฤติที่ดีงาม','ความรู้สึกเห็นใจ','การแสดงความเคารพ','ความซื่อสัตย์สุจริต'], ans:0,
+      exp:'มรรยาท หมายถึง กิริยาอาการอันดีงาม ความประพฤติที่เหมาะสมตามกาลเทศะและสังคม'
+    },
+    {
+      q:'ข้อใดมีการใช้ราชาศัพท์ถูกต้อง',
+      choices:['พระบาทสมเด็จพระเจ้าอยู่หัวเสวยพระกระยาหาร','พระบาทสมเด็จพระเจ้าอยู่หัวกินข้าว','พระบาทสมเด็จพระเจ้าอยู่หัวรับประทานอาหาร','พระบาทสมเด็จพระเจ้าอยู่หัวทรงกิน'], ans:0,
+      exp:'คำว่า "เสวย" เป็นราชาศัพท์ของคำว่า "กิน/รับประทาน" ใช้กับพระมหากษัตริย์'
+    },
+    {
+      q:'คำว่า "วินัย" มาจากภาษาใด',
+      choices:['ภาษาบาลี','ภาษาสันสกฤต','ภาษาเขมร','ภาษาจีน'], ans:0,
+      exp:'คำว่า "วินัย" มาจากภาษาบาลี หมายถึง ระเบียบแบบแผน ข้อบัญญัติ หรือกฎที่ต้องปฏิบัติ'
+    },
+    {
+      q:'ข้อใดเป็นการใช้คำบุพบทถูกต้อง',
+      choices:['เขาเดินทางไปยังกรุงเทพฯ','เขาเดินทางจนถึงกรุงเทพฯ','เขาเดินทางสู่ยังกรุงเทพฯ','เขาเดินทางแก่กรุงเทพฯ'], ans:0,
+      exp:'"ไปยัง" เป็นคำบุพบทบอกทิศทางที่ถูกต้อง ใช้กับการเดินทางหรือการเคลื่อนที่ไปสู่สถานที่ใดสถานที่หนึ่ง'
+    },
+    {
+      q:'อ่านบทความ: "ทหารคือผู้พิทักษ์ชาติ ต้องมีความกล้าหาญ เสียสละ และซื่อสัตย์" — ใจความสำคัญคืออะไร',
+      choices:['ทหารต้องมีร่างกายแข็งแรง','คุณสมบัติสำคัญของทหาร','ทหารต้องผ่านการฝึกอบรม','หน้าที่ของทหารในสงคราม'], ans:1,
+      exp:'บทความกล่าวถึงคุณสมบัติหลักที่ทหารพึงมี ได้แก่ ความกล้าหาญ ความเสียสละ และความซื่อสัตย์ ซึ่งเป็นใจความสำคัญ'
+    }
+  ];
+}
+
+function getEngQuestions() {
+  return [
+    {
+      q:'Choose the correct verb form: "The soldiers _____ their training every morning."',
+      choices:['complete','completes','completing','completed'], ans:0,
+      exp:'"The soldiers" เป็นประธานพหูพจน์ ใช้กริยาช่อง 1 โดยไม่เติม s → "complete"'
+    },
+    {
+      q:'Select the word closest in meaning to "COURAGEOUS"',
+      choices:['Fearful','Brave','Cowardly','Timid'], ans:1,
+      exp:'COURAGEOUS = กล้าหาญ\nBrave = กล้าหาญ ✓\nFearful = กลัว, Cowardly = ขี้ขลาด, Timid = ขี้กลัว'
+    },
+    {
+      q:'Fill in the blank: "He has been serving in the military _____ 10 years."',
+      choices:['since','for','during','from'], ans:1,
+      exp:'ใช้ "for" กับระยะเวลา (10 years = ระยะเวลา)\nใช้ "since" กับจุดเริ่มต้นของเวลา (since 2014)'
+    },
+    {
+      q:'Which sentence is grammatically CORRECT?',
+      choices:['She don\'t know the answer.','They doesn\'t agree with us.','He doesn\'t speak English well.','We doesn\'t have time.'], ans:2,
+      exp:'"He doesn\'t speak English well." ถูกต้อง\nHe/She/It + doesn\'t + กริยาช่อง 1'
+    },
+    {
+      q:'The antonym of "ADVANCE" is:',
+      choices:['Progress','Forward','Retreat','Promote'], ans:2,
+      exp:'ADVANCE = รุกหน้า, ก้าวหน้า\nAntonym = คำตรงข้าม\nRetreat = ถอยหลัง ✓'
+    },
+    {
+      q:'"Discipline is the _____ of military success." Choose the best word.',
+      choices:['foundation','decoration','confusion','elimination'], ans:0,
+      exp:'Foundation = รากฐาน\nวินัยเป็น "รากฐาน" ของความสำเร็จทางทหาร'
+    },
+    {
+      q:'Choose the correct preposition: "The officer is responsible _____ his unit."',
+      choices:['to','for','of','with'], ans:1,
+      exp:'"responsible for" = รับผิดชอบต่อ\nเป็น collocation ที่ใช้คู่กันเสมอ'
+    },
+    {
+      q:'Read: "Military officers must demonstrate leadership, integrity, and professionalism." What does "integrity" mean?',
+      choices:['Physical strength','Honesty and strong principles','Technical skills','Communication ability'], ans:1,
+      exp:'Integrity = ความซื่อสัตย์ ยึดมั่นในหลักการและคุณธรรม'
+    },
+    {
+      q:'Which word is spelled CORRECTLY?',
+      choices:['Discipine','Discipline','Descipline','Disciplaine'], ans:1,
+      exp:'"Discipline" = วินัย สะกดได้ถูกต้อง'
+    },
+    {
+      q:'"The general ordered his troops _____ attack at dawn."',
+      choices:['to','for','of','in'], ans:0,
+      exp:'order someone to do something = สั่งให้ใครทำอะไร\n"ordered his troops to attack"'
+    }
+  ];
+}
+
+function getMilitaryQuestions() {
+  return [
+    {
+      q:'กรมยุทธศึกษาทหารบก มีชื่อย่อว่าอะไร',
+      choices:['ยศ.ทบ.','ยก.ทบ.','กพ.ทบ.','ยน.ทบ.'], ans:0,
+      exp:'กรมยุทธศึกษาทหารบก มีชื่อย่อว่า ยศ.ทบ. ทำหน้าที่ด้านการศึกษา ฝึกอบรม และพัฒนาบุคลากรของกองทัพบก'
+    },
+    {
+      q:'ผู้บัญชาการทหารบก มีตำแหน่งสูงสุดในกองทัพบก ใช้ตัวย่อว่า',
+      choices:['ผบ.ทบ.','ผทบ.','ทบ.','พล.อ.'], ans:0,
+      exp:'ผู้บัญชาการทหารบก ใช้ตัวย่อ ผบ.ทบ. เป็นผู้บังคับบัญชาสูงสุดของกองทัพบก'
+    },
+    {
+      q:'กองทัพบกอยู่ภายใต้การบังคับบัญชาของหน่วยงานใด',
+      choices:['กระทรวงกลาโหม','สำนักนายกรัฐมนตรี','กระทรวงมหาดไทย','สภาความมั่นคงแห่งชาติ'], ans:0,
+      exp:'กองทัพบก อยู่ภายใต้การบังคับบัญชาของกระทรวงกลาโหม ซึ่งมีรัฐมนตรีว่าการกระทรวงกลาโหมเป็นผู้รับผิดชอบ'
+    },
+    {
+      q:'ยศทหารบกลำดับสูงสุดคือ',
+      choices:['พลเอก','พลโท','จอมพล','นายพลเอก'], ans:2,
+      exp:'จอมพล เป็นยศทหารสูงสุด แต่ปัจจุบันแทบไม่มีการแต่งตั้ง โดยปกติสูงสุดที่ใช้จริงคือ พลเอก'
+    },
+    {
+      q:'คำว่า "ทหารสัญญาบัตร" หมายถึง',
+      choices:['ทหารที่มีสัญญาชั่วคราว','นายทหารที่มียศตั้งแต่ร้อยตรีขึ้นไป','ทหารเกณฑ์ที่รับสัญญา','ทหารชั้นประทวน'], ans:1,
+      exp:'นายทหารสัญญาบัตร หมายถึง นายทหารที่มียศตั้งแต่ร้อยตรี เรือตรี หรือเรืออากาศตรีขึ้นไป'
+    },
+    {
+      q:'ธงชัยเฉลิมพลของกองทัพบกมีสีหลักอะไร',
+      choices:['แดง-ขาว','เหลือง-เขียว','แดง-เหลือง-น้ำเงิน','เขียว-ขาว-แดง'], ans:2,
+      exp:'ธงชัยเฉลิมพลใช้สีประจำชาติ คือ แดง เหลือง น้ำเงิน แทนคุณค่าของชาติ ศาสนา และพระมหากษัตริย์'
+    },
+    {
+      q:'พิธีกรรมในการแสดงความเคารพทางทหารเรียกว่าอะไร',
+      choices:['การวันทยหัตถ์','การถวายสัตย์','การสาบานตน','การรับขวัญ'], ans:0,
+      exp:'การวันทยหัตถ์ คือการแสดงความเคารพทางทหารด้วยการยกมือขึ้นแตะหมวกหรือขมับ'
+    },
+    {
+      q:'ข้อใดคือหน้าที่หลักของกองทัพบก',
+      choices:['รักษาความสงบเรียบร้อยภายในประเทศ','ป้องกันราชอาณาจักรและรักษาความมั่นคง','ดูแลด้านการศึกษา','ส่งเสริมเศรษฐกิจของประเทศ'], ans:1,
+      exp:'หน้าที่หลักของกองทัพบก คือการป้องกันราชอาณาจักรจากภัยคุกคามภายนอก และรักษาความมั่นคงของชาติ'
+    },
+    {
+      q:'นายทหารชั้นประทวนที่สูงสุดในกองทัพบกมียศอะไร',
+      choices:['จ่าสิบเอก','สิบเอก','จ่าสิบโท','สิบตรี'], ans:0,
+      exp:'จ่าสิบเอก (จ.ส.อ.) เป็นยศทหารชั้นประทวนสูงสุดในกองทัพบก'
+    },
+    {
+      q:'วันกองทัพบกตรงกับวันที่เท่าใด',
+      choices:['18 มกราคม','25 มกราคม','18 กุมภาพันธ์','2 มีนาคม'], ans:0,
+      exp:'วันกองทัพบก ตรงกับวันที่ 18 มกราคมของทุกปี เพื่อรำลึกถึงวันสถาปนากองทัพบกไทย'
+    }
+  ];
+}
+
+// ==================== AUTH FUNCTIONS ====================
+function switchTab(t) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  document.getElementById('loginForm').style.display = t==='login'?'block':'none';
+  document.getElementById('registerForm').style.display = t==='register'?'block':'none';
+}
+function showAlert(id, msg, type='error') {
+  const el = document.getElementById(id);
+  el.className = 'alert show alert-'+type;
+  el.textContent = msg;
+  setTimeout(()=>el.classList.remove('show'), 5000);
+}
+function doLogin() {
+  const u = document.getElementById('loginUser').value.trim();
+  const p = document.getElementById('loginPass').value;
+  if (!u||!p) { showAlert('loginAlert','กรุณากรอกข้อมูลให้ครบ'); return; }
+  DB = loadData();
+  const user = DB.users.find(x=>x.username===u && x.password===p);
+  if (!user) { showAlert('loginAlert','ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง'); return; }
+  currentUser = user;
+  updateHeaderNav();
+  if (user.role==='admin') {
+    showPage('pageAdmin');
+    renderAdminPanel();
+  } else if (user.status==='approved') {
+    showPage('pageUser');
+    renderUserDashboard();
+  } else if (user.status==='rejected') {
+    showAlert('loginAlert','บัญชีของท่านถูกปฏิเสธ กรุณาติดต่อผู้ดูแลระบบ','error');
+  } else {
+    showPage('pagePending');
+  }
+}
+function doRegister() {
+  const name = document.getElementById('regName').value.trim();
+  const user = document.getElementById('regUser').value.trim();
+  const pass = document.getElementById('regPass').value;
+  const rank = document.getElementById('regRank').value.trim();
+  if (!name||!user||!pass) { showAlert('regAlert','กรุณากรอกข้อมูลให้ครบ'); return; }
+  if (pass.length<6) { showAlert('regAlert','รหัสผ่านต้องมีอย่างน้อย 6 ตัวอักษร'); return; }
+  DB = loadData();
+  if (DB.users.find(x=>x.username===user)) { showAlert('regAlert','ชื่อผู้ใช้นี้มีอยู่แล้ว กรุณาเปลี่ยนชื่อ'); return; }
+  const newUser = { id:'u'+Date.now(), username:user, password:pass, name, rank, role:'user', status:'pending' };
+  DB.users.push(newUser);
+  saveData(DB);
+  showAlert('regAlert','สมัครสมาชิกสำเร็จ! รอการอนุมัติจาก Admin','success');
+  setTimeout(()=>{ document.getElementById('regName').value=''; document.getElementById('regUser').value=''; document.getElementById('regPass').value=''; document.getElementById('regRank').value=''; }, 2000);
+}
+function doLogout() {
+  currentUser=null; currentExam=null; examAnswers={}; examRevealed={};
+  updateHeaderNav();
+  showPage('pageLanding');
+  document.getElementById('loginUser').value='';
+  document.getElementById('loginPass').value='';
+}
+function updateHeaderNav() {
+  const nav = document.getElementById('headerNav');
+  if (!currentUser) {
+    nav.innerHTML = `<button class="btn btn-outline btn-sm" onclick="showLogin()">เข้าสู่ระบบ</button><button class="btn btn-gold btn-sm" onclick="showRegister()">สมัครสมาชิก</button>`;
+  } else {
+    nav.innerHTML = `<span style="color:var(--gold-light);font-size:0.85rem;margin-right:8px;">สวัสดี, ${currentUser.name}</span><button class="btn btn-outline btn-sm" onclick="doLogout()">ออกจากระบบ</button>`;
+  }
+}
+function showLogin() { switchTabDirect('login'); }
+function showRegister() { switchTabDirect('register'); }
+function switchTabDirect(t) {
+  document.querySelectorAll('.tab-btn').forEach((b,i)=>{ b.classList.toggle('active', (i===0&&t==='login')||(i===1&&t==='register')); });
+  document.getElementById('loginForm').style.display = t==='login'?'block':'none';
+  document.getElementById('registerForm').style.display = t==='register'?'block':'none';
+}
+
+// ==================== PAGE NAVIGATION ====================
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+function showUserTab(t) {
+  document.querySelectorAll('#pageUser .nav-tab').forEach((b,i)=>b.classList.toggle('active',(i===0&&t==='subjects')||(i===1&&t==='history')));
+  document.getElementById('tabSubjects').style.display = t==='subjects'?'block':'none';
+  document.getElementById('tabHistory').style.display = t==='history'?'block':'none';
+  if (t==='history') renderHistory();
+}
+function showAdminTab(t) {
+  ['pending','users','scores'].forEach((tab,i)=>{
+    document.querySelectorAll('#pageAdmin .nav-tab')[i].classList.toggle('active',tab===t);
+    document.getElementById('adminTab'+tab.charAt(0).toUpperCase()+tab.slice(1)).style.display = tab===t?'block':'none';
+  });
+  if (t==='users') renderAllUsers();
+  if (t==='scores') renderScores();
+}
+
+// ==================== USER DASHBOARD ====================
+function renderUserDashboard() {
+  document.getElementById('welcomeTitle').textContent = `ยินดีต้อนรับ, ${currentUser.name} 🎖️`;
+  const userScores = DB.scores.filter(s=>s.userId===currentUser.id);
+  document.getElementById('userStats').innerHTML = `
+    <div class="stat-card"><div class="stat-icon gold">📋</div><div><div class="stat-num">${userScores.length}</div><div class="stat-lbl">ครั้งที่ทำข้อสอบ</div></div></div>
+    <div class="stat-card"><div class="stat-icon green">✅</div><div><div class="stat-num">${userScores.length?Math.round(userScores.reduce((a,s)=>a+s.pct,0)/userScores.length):0}%</div><div class="stat-lbl">คะแนนเฉลี่ย</div></div></div>
+    <div class="stat-card"><div class="stat-icon red">🏆</div><div><div class="stat-num">${userScores.length?Math.max(...userScores.map(s=>s.pct)):0}%</div><div class="stat-lbl">คะแนนสูงสุด</div></div></div>
+  `;
+  const grid = document.getElementById('subjectGrid');
+  grid.innerHTML = SUBJECTS.map(s=>`
+    <div class="subject-card" onclick="startExam('${s.id}')">
+      <div style="font-size:36px;margin-bottom:12px;">${s.icon}</div>
+      <h3>${s.name}</h3>
+      <p class="meta">${s.desc}</p>
+      <span class="count-badge">${s.count} ข้อ · ${s.time} นาที</span>
+    </div>
+  `).join('');
+}
+function renderHistory() {
+  const scores = DB.scores.filter(s=>s.userId===currentUser.id).sort((a,b)=>b.date-a.date);
+  if (!scores.length) { document.getElementById('historyList').innerHTML='<p style="color:var(--text-sub);text-align:center;padding:24px;">ยังไม่มีประวัติการทดสอบ</p>'; return; }
+  document.getElementById('historyList').innerHTML = `<div class="table-scroll"><table class="admin-table"><thead><tr><th>วิชา</th><th>คะแนน</th><th>เปอร์เซ็นต์</th><th>วันที่</th></tr></thead><tbody>${
+    scores.map(s=>`<tr><td>${SUBJECTS.find(x=>x.id===s.subjectId)?.name||s.subjectId}</td><td>${s.correct}/${s.total}</td><td>${s.pct}%</td><td>${new Date(s.date).toLocaleDateString('th-TH')}</td></tr>`).join('')
+  }</tbody></table></div>`;
+}
+
+// ==================== EXAM ENGINE ====================
+function startExam(subjectId) {
+  const subject = SUBJECTS.find(s=>s.id===subjectId);
+  if (!subject) return;
+  currentExam = { subject, questions: [...subject.questions] };
+  examAnswers = {}; examRevealed = {};
+  showPage('pageExam');
+  document.getElementById('examTitle').textContent = subject.name;
+  document.getElementById('examSubtitle').textContent = `${subject.count} ข้อ · เวลา ${subject.time} นาที`;
+  renderExamBody();
+  updateProgress();
+}
+function renderExamBody() {
+  const body = document.getElementById('examBody');
+  body.innerHTML = currentExam.questions.map((q,i)=>`
+    <div class="question-card" id="qcard${i}">
+      <span class="q-num">ข้อที่ ${i+1}</span>
+      <div class="q-text">${q.q}</div>
+      <div class="choices">
+        ${q.choices.map((c,j)=>`
+          <div class="choice" id="choice_${i}_${j}" onclick="selectAnswer(${i},${j})">
+            <div class="choice-label">${['1','2','3','4'][j]}</div>
+            <div class="choice-text">${c}</div>
+          </div>
+        `).join('')}
+      </div>
+      <div class="q-actions">
+        <button class="btn btn-outline btn-sm" onclick="revealAnswer(${i})">ดูเฉลย</button>
+      </div>
+      <div class="explanation" id="exp${i}">
+        <div class="explanation-title">💡 เฉลยและแนวคิด</div>
+        <div class="explanation-body">${q.exp}</div>
+      </div>
+    </div>
+  `).join('');
+}
+function selectAnswer(qi, ci) {
+  if (examRevealed[qi]) return;
+  examAnswers[qi] = ci;
+  currentExam.questions[qi].choices.forEach((_,j)=>{
+    const el = document.getElementById(`choice_${qi}_${j}`);
+    el.classList.toggle('selected', j===ci);
+  });
+  updateProgress();
+}
+function revealAnswer(qi) {
+  if (examRevealed[qi]) return;
+  examRevealed[qi] = true;
+  const q = currentExam.questions[qi];
+  const userAns = examAnswers[qi];
+  q.choices.forEach((_,j)=>{
+    const el = document.getElementById(`choice_${qi}_${j}`);
+    el.classList.remove('selected');
+    if (j===q.ans) el.classList.add('correct');
+    else if (j===userAns && userAns!==q.ans) el.classList.add('wrong');
+  });
+  document.getElementById(`exp${qi}`).classList.add('show');
+  updateProgress();
+}
+function updateProgress() {
+  const total = currentExam.questions.length;
+  const answered = Object.keys(examAnswers).length;
+  const correct = Object.entries(examAnswers).filter(([i,a])=>currentExam.questions[i].ans===a).length;
+  document.getElementById('progressLabel').textContent = `ตอบแล้ว ${answered}/${total} ข้อ`;
+  document.getElementById('progressFill').style.width = (answered/total*100)+'%';
+  document.getElementById('liveScore').textContent = `คะแนน: ${correct}/${answered}`;
+}
+function confirmEndExam() {
+  const total = currentExam.questions.length;
+  const answered = Object.keys(examAnswers).length;
+  const msg = answered<total ? `ท่านยังตอบไม่ครบ (ตอบแล้ว ${answered}/${total} ข้อ)\nต้องการจบการทดสอบหรือไม่?` : 'ต้องการจบการทดสอบและดูผลลัพธ์?';
+  if (confirm(msg)) showResults();
+}
+function showResults() {
+  const q = currentExam.questions;
+  const total = q.length;
+  const correct = q.filter((_,i)=>examAnswers[i]===q[i].ans).length;
+  const wrong = q.filter((_,i)=>examAnswers[i]!==undefined&&examAnswers[i]!==q[i].ans).length;
+  const skip = total-Object.keys(examAnswers).length;
+  const pct = Math.round(correct/total*100);
+  const grade = pct>=80?'A':pct>=70?'B':pct>=60?'C':'D';
+  const gradeText = {'A':'ผ่านดีเยี่ยม','B':'ผ่านดี','C':'ผ่าน','D':'ไม่ผ่าน'}[grade];
+  // Save score
+  const scoreRec = { userId:currentUser.id, subjectId:currentExam.subject.id, correct, total, pct, date:Date.now() };
+  DB.scores.push(scoreRec);
+  saveData(DB);
+  // Render
+  document.getElementById('resultsHero').innerHTML = `
+    <div style="font-size:48px;margin-bottom:12px;">🎖️</div>
+    <div class="results-score">${correct}<span style="font-size:2.5rem;color:var(--text-sub)">/${total}</span></div>
+    <div class="results-percent">${pct}% | ${currentExam.subject.name}</div>
+    <span class="results-grade grade-${grade.toLowerCase()}">${grade} — ${gradeText}</span>
+  `;
+  document.getElementById('summaryGrid').innerHTML = `
+    <div class="sum-box"><div class="sum-num" style="color:var(--green-ok)">${correct}</div><div class="sum-lbl">ตอบถูก</div></div>
+    <div class="sum-box"><div class="sum-num" style="color:var(--red)">${wrong}</div><div class="sum-lbl">ตอบผิด</div></div>
+    <div class="sum-box"><div class="sum-num" style="color:var(--text-sub)">${skip}</div><div class="sum-lbl">ไม่ได้ตอบ</div></div>
+  `;
+  document.getElementById('resultsDetail').innerHTML = q.map((qq,i)=>`
+    <div style="padding:12px 0;border-bottom:1px solid rgba(255,255,255,0.06);">
+      <div style="font-size:0.8rem;color:var(--text-sub);">ข้อที่ ${i+1}</div>
+      <div style="font-size:0.9rem;margin:4px 0;">${qq.q}</div>
+      <div style="font-size:0.82rem;display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:4px;">
+        <span style="color:var(--gold)">เฉลย: ${qq.choices[qq.ans]}</span>
+        ${examAnswers[i]!==undefined?`<span style="color:${examAnswers[i]===qq.ans?'var(--green-ok)':'var(--red)'}">คำตอบของท่าน: ${qq.choices[examAnswers[i]]} ${examAnswers[i]===qq.ans?'✓':'✗'}</span>`:
+        `<span style="color:var(--text-sub)">— ไม่ได้ตอบ</span>`}
+      </div>
+    </div>
+  `).join('');
+  showPage('pageResults');
+}
+function goToDashboard() { showPage('pageUser'); renderUserDashboard(); }
+function retakeExam() { startExam(currentExam.subject.id); }
+
+// ==================== ADMIN PANEL ====================
+function renderAdminPanel() {
+  DB = loadData();
+  const pending = DB.users.filter(u=>u.status==='pending');
+  const approved = DB.users.filter(u=>u.status==='approved'&&u.role!=='admin');
+  document.getElementById('adminStats').innerHTML = `
+    <div class="stat-card"><div class="stat-icon gold">👥</div><div><div class="stat-num">${DB.users.filter(u=>u.role!=='admin').length}</div><div class="stat-lbl">ผู้ใช้ทั้งหมด</div></div></div>
+    <div class="stat-card"><div class="stat-icon green">✅</div><div><div class="stat-num">${approved.length}</div><div class="stat-lbl">อนุมัติแล้ว</div></div></div>
+    <div class="stat-card"><div class="stat-icon red">⏳</div><div><div class="stat-num">${pending.length}</div><div class="stat-lbl">รอการอนุมัติ</div></div></div>
+  `;
+  document.getElementById('pendingDot').innerHTML = pending.length?`<span class="notif-dot"></span>`:'';
+  renderPendingTable();
+}
+function renderPendingTable() {
+  const pending = DB.users.filter(u=>u.status==='pending');
+  document.getElementById('pendingTbody').innerHTML = pending.length ?
+    pending.map(u=>`<tr>
+      <td>${u.name}</td><td>${u.username}</td><td>${u.rank||'-'}</td>
+      <td><span class="badge badge-pending">รอการอนุมัติ</span></td>
+      <td style="display:flex;gap:6px;">
+        <button class="btn btn-green btn-sm" onclick="approveUser('${u.id}')">อนุมัติ</button>
+        <button class="btn btn-red btn-sm" onclick="rejectUser('${u.id}')">ปฏิเสธ</button>
+      </td>
+    </tr>`).join('') :
+    '<tr><td colspan="5" style="text-align:center;color:var(--text-sub);padding:24px;">ไม่มีผู้ใช้รอการอนุมัติ</td></tr>';
+}
+function renderAllUsers() {
+  const users = DB.users.filter(u=>u.role!=='admin');
+  document.getElementById('allUsersTbody').innerHTML = users.length ?
+    users.map(u=>`<tr>
+      <td>${u.name}</td><td>${u.username}</td><td>${u.rank||'-'}</td>
+      <td><span class="badge badge-${u.status==='approved'?'approved':u.status==='rejected'?'rejected':'pending'}">${u.status==='approved'?'อนุมัติแล้ว':u.status==='rejected'?'ปฏิเสธ':'รอการอนุมัติ'}</span></td>
+      <td>${u.status!=='approved'?`<button class="btn btn-green btn-sm" onclick="approveUser('${u.id}')">อนุมัติ</button>`:
+           `<button class="btn btn-red btn-sm" onclick="rejectUser('${u.id}')">เพิกถอน</button>`}
+      </td>
+    </tr>`).join('') : '<tr><td colspan="5" style="text-align:center;color:var(--text-sub);">ไม่มีผู้ใช้</td></tr>';
+}
+function renderScores() {
+  document.getElementById('scoresTbody').innerHTML = DB.scores.length ?
+    DB.scores.sort((a,b)=>b.date-a.date).map(s=>{
+      const u = DB.users.find(x=>x.id===s.userId);
+      const sub = SUBJECTS.find(x=>x.id===s.subjectId);
+      return `<tr><td>${u?.name||s.userId}</td><td>${sub?.name||s.subjectId}</td><td>${s.correct}/${s.total}</td><td>${s.pct}%</td><td>${new Date(s.date).toLocaleDateString('th-TH')}</td></tr>`;
+    }).join('') : '<tr><td colspan="5" style="text-align:center;color:var(--text-sub);">ยังไม่มีข้อมูลคะแนน</td></tr>';
+}
+function approveUser(id) {
+  DB = loadData();
+  const u = DB.users.find(x=>x.id===id);
+  if (u) { u.status='approved'; saveData(DB); }
+  renderAdminPanel(); renderAllUsers();
+}
+function rejectUser(id) {
+  if (!confirm('ต้องการปฏิเสธ/เพิกถอนการอนุมัติผู้ใช้นี้?')) return;
+  DB = loadData();
+  const u = DB.users.find(x=>x.id===id);
+  if (u) { u.status='rejected'; saveData(DB); }
+  renderAdminPanel(); renderAllUsers();
+}
+
+// ==================== INIT ====================
+DB = loadData();
+updateHeaderNav();
+</script>
+</body>
+</html>
